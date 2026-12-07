@@ -103,7 +103,7 @@ const css=`<style>.cv{font-family:${d.font};font-size:${d.fs}px;padding:${d.pgV}
 const bg=d.pageImg?`linear-gradient(135deg,${d.bg},${d.bg}aa 60%,#fff3)`:d.pageColor;
 const logo=d.logo&&!d.hideHead?`<div style="text-align:${d.logoAlign};margin-bottom:${d.logoMB}px;padding-top:14px${d.layout!='auto'?';flex:0 0 '+d.logoW+'px':''}"><img src="${d.logo}" style="width:${d.logoW}px;max-width:100%"></div>`:'';
 return`${css}<div class=cv style="background:${bg};display:flex;flex-direction:${d.layout=='auto'?'column':d.layout=='left'?'row-reverse':'row'};border-radius:6px">${logo}${formHTMLold(edit)}</div>`}
-function formHTMLold(edit){return`<div class="canvas" style="background:linear-gradient(135deg,${S.bg},${S.bg}aa 60%,#fff3)"><form class="card" id="theform" onsubmit="return submitF(event)"><h1 ${edit?'onclick="cur=1;sub=\'gen\';render()"':''}>${esc(S.title)}</h1>${S.fields.map(f=>fieldHTML(f,edit)).join('')}<button class="sub" style="background:${S.btn}" ${edit?'type=button':''}>${esc(S.btnT)}</button></form></div>`}
+function formHTMLold(edit){return`<div class="canvas" style="background:linear-gradient(135deg,${S.bg},${S.bg}aa 60%,#fff3)"><form class="card" id="theform" ${edit?'novalidate':''} onsubmit="return submitF(event)"><h1 ${edit?'onclick="cur=1;sub=\'gen\';render()"':''}>${esc(S.title)}</h1>${S.fields.map(f=>fieldHTML(f,edit)).join('')}<button class="sub" style="background:${S.btn}" ${edit?'type=button':''}>${esc(S.btnT)}</button></form></div>`}
 function render(){document.getElementById('ttl').firstChild.textContent=S.title;
 [0,1,2].forEach(i=>document.getElementById('t'+i).className=i==cur&&!pv?'on':'');
 document.getElementById('bar').style.display=cur==0&&!pv?'block':'none';
