@@ -59,6 +59,7 @@ const DB = {
     throw new Error('slug');
   },
   async saveForm(id, c) { return (await pg('update form_forms set title=$2, config=$3, updated=now() where id=$1', [id, c.title, c])).rowCount; },
+  async setSlug(id, sl) { try { return (await pg('update form_forms set slug=$2 where id=$1', [id, sl])).rowCount ? 1 : 0; } catch (e) { if (e.code === '23505') return -1; throw e; } },
   async delForm(id) { await pg('delete from form_files where form_id=$1', [id]); await pg('delete from form_subs where form_id=$1', [id]); await pg('delete from form_forms where id=$1', [id]); },
   async addSub(fid, d) { await pg('insert into form_subs(form_id,data) values($1,$2)', [fid, d]); },
   async subs(fid, s, lim, off) {
@@ -115,6 +116,7 @@ const MEM = {
   async firstSlug() { return (mem.forms[0] || {}).slug; },
   async createForm(c) { const f = { id: mem.fseq++, slug: newSlug(), title: c.title, config: c, created: new Date().toISOString() }; mem.forms.push(f); flush(); return { id: f.id, slug: f.slug }; },
   async saveForm(id, c) { const f = mem.forms.find(x => x.id === id); if (!f) return 0; f.title = c.title; f.config = c; flush(); return 1; },
+  async setSlug(id, sl) { const f = mem.forms.find(x => x.id === id); if (!f) return 0; if (mem.forms.some(x => x.slug === sl && x.id !== id)) return -1; f.slug = sl; flush(); return 1; },
   async delForm(id) { mem.forms = mem.forms.filter(f => f.id !== id); mem.subs = mem.subs.filter(x => x.form_id !== id); for (const [k, v] of memFiles) if (v.form_id === id) memFiles.delete(k); flush(); },
   async addSub(fid, d) { mem.subs.push({ id: mem.sseq++, form_id: fid, data: d, created: new Date().toISOString() }); flush(); },
   async subs(fid, s, lim, off) {
@@ -224,6 +226,12 @@ app.get('/api/forms', auth, h(async (q, r) => {
 app.post('/api/forms', auth, h(async (q, r) => r.json(await D.createForm(cleanCfg(q.body)))));
 app.get('/api/forms/:id', auth, fid, h(async (q, r) => { const f = await D.getForm(q.fid); f ? r.json(f) : r.sendStatus(404); }));
 app.put('/api/forms/:id', auth, fid, h(async (q, r) => (await D.saveForm(q.fid, cleanCfg(q.body))) ? r.json({ ok: true }) : r.sendStatus(404)));
+app.put('/api/forms/:id/slug', auth, fid, h(async (q, r) => {
+  const sl = String((q.body || {}).slug || '').trim().toLowerCase();
+  if (!/^[a-z0-9][a-z0-9-]{2,39}$/.test(sl)) return r.status(400).json({ error: 'slug' });
+  const x = await D.setSlug(q.fid, sl);
+  x === 1 ? r.json({ ok: true, slug: sl }) : x === -1 ? r.status(409).json({ error: 'taken' }) : r.sendStatus(404);
+}));
 app.delete('/api/forms/:id', auth, fid, h(async (q, r) => { await D.delForm(q.fid); r.json({ ok: true }); }));
 app.get('/api/forms/:id/stats', auth, fid, h(async (q, r) => r.json(await D.stats(q.fid))));
 app.get('/api/forms/:id/subs', auth, fid, h(async (q, r) => {
