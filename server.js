@@ -18,14 +18,14 @@ const flush = () => fs.writeFileSync(FILE, JSON.stringify(mem));
 
 async function init() {
   if (!useDb) return;
-  await pool.query('create table if not exists kv(k text primary key, v jsonb)');
-  await pool.query('create table if not exists subs(id serial primary key, data jsonb, created timestamptz default now())');
+  await pool.query('create table if not exists form_kv(k text primary key, v jsonb)');
+  await pool.query('create table if not exists form_subs(id serial primary key, data jsonb, created timestamptz default now())');
 }
-const getForm = async () => useDb ? ((await pool.query("select v from kv where k='form'")).rows[0] || {}).v || {} : mem.form || {};
-const setForm = async f => { if (useDb) await pool.query("insert into kv(k,v) values('form',$1) on conflict(k) do update set v=$1", [f]); else { mem.form = f; flush(); } };
-const addSub = async d => { if (useDb) await pool.query('insert into subs(data) values($1)', [d]); else { mem.subs.push(d); flush(); } };
-const getSubs = async () => useDb ? (await pool.query('select data from subs order by id')).rows.map(r => r.data) : mem.subs;
-const clearSubs = async () => { if (useDb) await pool.query('delete from subs'); else { mem.subs = []; flush(); } };
+const getForm = async () => useDb ? ((await pool.query("select v from form_kv where k='form'")).rows[0] || {}).v || {} : mem.form || {};
+const setForm = async f => { if (useDb) await pool.query("insert into form_kv(k,v) values('form',$1) on conflict(k) do update set v=$1", [f]); else { mem.form = f; flush(); } };
+const addSub = async d => { if (useDb) await pool.query('insert into form_subs(data) values($1)', [d]); else { mem.subs.push(d); flush(); } };
+const getSubs = async () => useDb ? (await pool.query('select data from form_subs order by id')).rows.map(r => r.data) : mem.subs;
+const clearSubs = async () => { if (useDb) await pool.query('delete from form_subs'); else { mem.subs = []; flush(); } };
 
 const cookie = req => Object.fromEntries((req.headers.cookie || '').split(';').map(c => c.trim().split('=')).filter(a => a[0]));
 const isAdmin = req => { const t = cookie(req).adm || ''; return t.length === TOKEN.length && crypto.timingSafeEqual(Buffer.from(t), Buffer.from(TOKEN)); };
