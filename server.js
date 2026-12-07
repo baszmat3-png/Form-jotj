@@ -12,7 +12,7 @@ const TZ = process.env.APP_TZ || 'Asia/Baghdad';
 const useDb = !!process.env.DATABASE_URL;
 const pool = useDb ? new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.PGSSL === 'off' ? false : { rejectUnauthorized: false } }) : null;
 
-const newSlug = () => String(crypto.randomInt(10000000, 100000000)); // رقم من 8 خانات: الرابط /12345678
+const newSlug = (len = 3) => String(crypto.randomInt(10 ** (len - 1), 10 ** len)); // رابط رقمي: يبدأ من 3 خانات ويكبر عند الازدحام
 const dayKey = t => new Date(t).toLocaleDateString('en-CA', { timeZone: TZ });
 const days14 = () => Array.from({ length: 14 }, (_, i) => dayKey(Date.now() - (13 - i) * 864e5));
 const escLike = s => '%' + s.replace(/[\\%_]/g, '\\$&') + '%';
@@ -55,7 +55,7 @@ const DB = {
   async formBySlug(s) { return (await pg('select id, slug, config from form_forms where slug=$1', [s])).rows[0]; },
   async firstSlug() { return ((await pg('select slug from form_forms order by id limit 1')).rows[0] || {}).slug; },
   async createForm(c) {
-    for (let i = 0; i < 5; i++) try { return (await pg('insert into form_forms(slug,title,config) values($1,$2,$3) returning id, slug', [newSlug(), c.title, c])).rows[0]; } catch (e) { if (e.code !== '23505') throw e; }
+    for (let len = 3; len <= 8; len++) for (let i = 0; i < 5; i++) try { return (await pg('insert into form_forms(slug,title,config) values($1,$2,$3) returning id, slug', [newSlug(len), c.title, c])).rows[0]; } catch (e) { if (e.code !== '23505') throw e; }
     throw new Error('slug');
   },
   async saveForm(id, c) { return (await pg('update form_forms set title=$2, config=$3, updated=now() where id=$1', [id, c.title, c])).rowCount; },
@@ -114,7 +114,7 @@ const MEM = {
   async getForm(id) { return mem.forms.find(f => f.id === id); },
   async formBySlug(s) { return mem.forms.find(f => f.slug === s); },
   async firstSlug() { return (mem.forms[0] || {}).slug; },
-  async createForm(c) { const f = { id: mem.fseq++, slug: newSlug(), title: c.title, config: c, created: new Date().toISOString() }; mem.forms.push(f); flush(); return { id: f.id, slug: f.slug }; },
+  async createForm(c) { let sl; for (let len = 3; !sl && len <= 8; len++) for (let i = 0; i < 5 && !sl; i++) { const x = newSlug(len); if (!mem.forms.some(f => f.slug === x)) sl = x; } if (!sl) throw new Error('slug'); const f = { id: mem.fseq++, slug: sl, title: c.title, config: c, created: new Date().toISOString() }; mem.forms.push(f); flush(); return { id: f.id, slug: f.slug }; },
   async saveForm(id, c) { const f = mem.forms.find(x => x.id === id); if (!f) return 0; f.title = c.title; f.config = c; flush(); return 1; },
   async setSlug(id, sl) { const f = mem.forms.find(x => x.id === id); if (!f) return 0; if (mem.forms.some(x => x.slug === sl && x.id !== id)) return -1; f.slug = sl; flush(); return 1; },
   async delForm(id) { mem.forms = mem.forms.filter(f => f.id !== id); mem.subs = mem.subs.filter(x => x.form_id !== id); for (const [k, v] of memFiles) if (v.form_id === id) memFiles.delete(k); flush(); },
@@ -228,7 +228,7 @@ app.get('/api/forms/:id', auth, fid, h(async (q, r) => { const f = await D.getFo
 app.put('/api/forms/:id', auth, fid, h(async (q, r) => (await D.saveForm(q.fid, cleanCfg(q.body))) ? r.json({ ok: true }) : r.sendStatus(404)));
 app.put('/api/forms/:id/slug', auth, fid, h(async (q, r) => {
   const sl = String((q.body || {}).slug || '').trim().toLowerCase();
-  if (!/^\d{8}$/.test(sl)) return r.status(400).json({ error: 'slug' });
+  if (!/^\d{2,10}$/.test(sl)) return r.status(400).json({ error: 'slug' });
   const x = await D.setSlug(q.fid, sl);
   x === 1 ? r.json({ ok: true, slug: sl }) : x === -1 ? r.status(409).json({ error: 'taken' }) : r.sendStatus(404);
 }));
@@ -278,9 +278,9 @@ app.get('/api/forms/:id/export.xlsx', auth, fid, h(async (q, r) => {
 
 // ---------- الصفحات ----------
 const page = (q, r) => r.sendFile(path.join(__dirname, 'public', 'index.html'));
-app.get('/', h(async (q, r) => { const s = await D.firstSlug(); s ? r.redirect(/^\d{8}$/.test(s) ? '/' + s : '/f/' + s) : page(q, r); }));
+app.get('/', h(async (q, r) => { const s = await D.firstSlug(); s ? r.redirect(/^\d{2,10}$/.test(s) ? '/' + s : '/f/' + s) : page(q, r); }));
 app.get(['/admin', '/f/:slug'], page); // الروابط القديمة بحروف تبقى تعمل
-app.get(/^\/\d{8}$/, page);
+app.get(/^\/\d{2,10}$/, page);
 app.use(express.static(path.join(__dirname, 'public')));
 app.use((e, q, r, n) => { console.error(e); r.status(500).json({ error: 'server' }); });
 
