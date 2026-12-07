@@ -52,10 +52,48 @@
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #ccd;padding:6px;text-align:right}.sc{overflow-x:auto}
 .toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;z-index:50;display:none}
 .dsheet{position:fixed;left:0;right:0;bottom:0;height:62vh;background:#343c4f;color:#fff;z-index:30;border-radius:18px 18px 0 0;display:flex;flex-direction:column;box-shadow:0 -6px 24px #0007}.dh{display:flex;justify-content:space-between;padding:16px 20px;font-size:20px}.dh span{cursor:pointer}.dbody{overflow:auto;padding:0 14px 90px}.dl{display:block;margin:14px 0 6px;font-weight:700}.di{width:100%;padding:12px;border:0;border-radius:6px;background:#434a61;color:#fff;font-size:16px}.dc{display:flex;gap:8px}.dc input[type=color]{width:50px;height:46px;border:0;padding:0;background:none}.sg{display:flex;background:#434a61;border-radius:6px;overflow:hidden}.sg div{flex:1;text-align:center;padding:14px 4px;cursor:pointer;font-size:14px}.sg .on{background:#0075e3}.dk{display:flex;gap:10px;align-items:center;margin:14px 0}.ds{background:#4a5070;border:1px solid #5b6290;border-radius:12px;padding:18px;margin:12px 0;display:flex;gap:12px;align-items:center;cursor:pointer}.ds b{flex:1}.th{display:flex;gap:8px;flex-wrap:wrap}.th div{width:56px;height:56px;border-radius:8px;border:4px solid;display:grid;place-items:center;cursor:pointer}.th span{width:34px;height:34px;display:grid;place-items:center;border-radius:4px;font-weight:700}
+.btn:disabled{opacity:.4;cursor:default}
+.wrap.wide{max-width:1100px}
+.hd2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}.hd2 h2{margin:0;flex:1;font-size:22px}
+.srch{width:100%;padding:12px 14px;border:1px solid #c8cee8;border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:#0a1551}
+.pg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.fc{background:#fff;color:#0a1551;border-radius:14px;padding:16px;box-shadow:0 1px 4px #0002;cursor:pointer;display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--or)}.fc:hover{box-shadow:0 3px 12px #0003}.fc.off{border-top-color:#aaa}
+.fc h3{margin:0;font-size:17px;line-height:1.5;word-break:break-word}.fc .meta{display:flex;justify-content:space-between;font-size:13px;color:#667}
+.fc .acts{display:flex;gap:6px;margin-top:auto}.fc .acts .btn{flex:1;padding:8px 6px;font-size:13px}
+.chip{flex:none;font-size:12px;padding:3px 10px;border-radius:20px;background:#e7f7ec;color:#14783a}.chip.off{background:#eee;color:#666}
+.box .sg{background:#e9ecfa}.box .sg div{color:#0a1551}.box .sg .on{background:#0075e3;color:#fff}
+.stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.stt{background:#fff;color:#0a1551;border-radius:12px;padding:14px;box-shadow:0 1px 4px #0002}.stt b{display:block;font-size:28px}.stt span{font-size:13px;color:#667}
+.spk{display:flex;align-items:flex-end;gap:3px;height:40px;margin-top:6px}.spk i{flex:1;background:var(--or);border-radius:3px 3px 0 0;opacity:.85}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.rcd{background:#fff;color:#0a1551;border-radius:14px;padding:14px;box-shadow:0 1px 4px #0002;cursor:pointer}.rcd:hover{box-shadow:0 3px 12px #0003}
+.rtop{display:flex;gap:12px;align-items:center}.av{width:44px;height:44px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700;font-size:19px;flex:none}
+.rt{flex:1;min-width:0}.rt b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rt small{display:block;color:#667;unicode-bidi:plaintext;text-align:start}
+.rnn{text-align:left;font-size:12px;color:#889;flex:none}.rnn b{display:block;color:#0a1551;font-size:14px}
+.rkv{margin-top:10px;border-top:1px solid #eef;padding-top:8px}.rkv>div{display:flex;gap:8px;font-size:14px;padding:3px 0}.rkv small{color:#889;flex:0 0 38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkv span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tw{background:#fff;border-radius:12px;box-shadow:0 1px 4px #0002;overflow:auto;max-height:72vh}.tw table{font-size:14px;color:#0a1551}
+.tw th{position:sticky;top:0;background:#0a1551;color:#fff;z-index:2;white-space:nowrap;padding:10px;border-color:#0a1551}
+.tw td{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:9px 10px;border-color:#eceef8}.tw tbody tr{cursor:pointer}.tw tbody tr:nth-child(even) td{background:#f7f8fd}.tw tbody tr:hover td{background:#fff2e8}
+.tw td:first-child,.tw th:first-child{position:sticky;right:0;z-index:1;font-weight:700;background:#fff}.tw th:first-child{background:#0a1551;z-index:3}.tw tbody tr:nth-child(even) td:first-child{background:#f7f8fd}
+.tw .fg{flex-wrap:nowrap;min-width:0;gap:4px}.tw .th,.tw .th2{width:34px;height:34px;font-size:16px}
+#dm{position:fixed;inset:0;background:rgba(10,21,81,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:12px}
+.dp{background:#fff;color:#0a1551;border-radius:16px;width:100%;max-width:620px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.dph{display:flex;gap:12px;align-items:center;padding:16px;border-bottom:1px solid #eef}.dph .x{cursor:pointer;font-size:22px;padding:4px 8px}
+.dpb{overflow:auto;padding:4px 16px}.dpr{padding:12px 0;border-bottom:1px solid #f0f1fa}.dpr small{display:block;color:#889;margin-bottom:4px;font-size:13px}.dpr .v{font-size:16px;line-height:1.7;white-space:pre-wrap;word-break:break-word}.dpr .e{color:#bbb}
+.dpf{display:flex;gap:8px;padding:12px 16px;border-top:1px solid #eef;align-items:center}.dpf .mid{flex:1;text-align:center;font-size:13px;color:#667}
+.tags span{display:inline-block;background:#eef1ff;border-radius:16px;padding:3px 12px;margin:2px 0 2px 6px;font-size:14px}
+#cr{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100000;display:flex;align-items:center;justify-content:center;padding:12px}
+.crb{background:#e9eef9;color:#0a1551;border-radius:14px;width:100%;max-width:640px;max-height:96vh;overflow:auto;padding:14px}
+.crh{display:flex;justify-content:space-between;font-size:18px;margin-bottom:10px}.crh span{cursor:pointer}
+.crs{position:relative;display:block;width:fit-content;max-width:100%;margin:auto;overflow:hidden;line-height:0;user-select:none}.crs img{max-width:100%;max-height:52vh;display:block}
+#crf{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.55);cursor:move;touch-action:none}
+.crn{font-size:13px;color:#556;text-align:center}.cra{display:flex;gap:10px;margin-top:10px}
+.cvr{display:block;width:100%;aspect-ratio:4/1;object-fit:cover;border-radius:12px;margin-bottom:12px}
 .pub .top,.pub .tabs,.pub .bar{display:none!important}.pub .btn.g{display:none}
 </style></head><body>
 <button id="savebtn" onclick="saveNow()" style="display:none;position:fixed;left:14px;bottom:18px;z-index:9999;background:#0a74e0;color:#fff;border:0;border-radius:28px;padding:14px 22px;font-size:17px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.4);cursor:pointer">💾 حفظ</button>
-<div class="top"><span style="font-size:30px">🟧</span><b id="ttl"><small id="sv"></small></b><span style="font-size:22px;cursor:pointer" onclick="toggleTheme()">◐</span></div>
+<div class="top"><button class="btn g" id="back" style="display:none" onclick="location.hash=''">→ الاستمارات</button><span style="font-size:30px">🟧</span><b id="ttl"><span id="tt"></span><small id="sv"></small></b><span style="font-size:22px;cursor:pointer" onclick="toggleTheme()">◐</span></div>
 <div class="tabs"><div id="t0" onclick="tab(0)">إنشاء</div><div id="t1" onclick="tab(1)">الإعدادات</div><div id="t2" onclick="tab(2)">نشر</div><div id="t3" onclick="tab(3)">الردود</div></div>
 <div class="wrap" id="main"></div>
 <div class="bar" id="bar"><div class="pill"><span>اسأل Form Copilot</span><span>🤖</span></div>
@@ -66,11 +104,14 @@ const COL=['#ff7a2f','#4dc9ff','#9be52f','#8b4dff','#ffc91a','#ff4d8d','#2fbf9b'
 const TYPES=[['head','H','عنوان النموذج','b'],['name','👤','الاسم بالكامل','b'],['email','✉','البريد الإلكتروني','b'],['phone','📞','الهاتف','b'],['date','📅','مختار التواريخ','b'],['short','▭','إدخال نص قصير','s'],['long','▤','نص طويل','s'],['para','Aa','فقرة','s'],['select','▾','قائمة منسدلة','s'],['radio','◉','الخيار الواحد','s'],['check','☑','اختيار متعدد','s'],['number','7','رقم','s'],['photo','🖼️','رفع صور من الاستديو','s'],['file','📎','رفع مستندات / ملفات','s'],['rating','★','التقييم بالنجوم','q'],['divider','—','فاصل','p']];
 const DEF={name:'الاسم الثلاثي واللقب',email:'البريد الإلكتروني',phone:'رقم هاتفك واتساب',date:'التاريخ',short:'نص قصير',long:'نص طويل',para:'اكتب فقرة هنا',select:'اختر',radio:'اختر واحداً',check:'اختر',number:'رقم',file:'ارفع الصور أو المستندات',photo:'ارفع صورك',rating:'قيّمنا',divider:'',head:'عنوان'};
 let S,cur=0,sel=null,pv=false,ids=1;
+function NEWF(t){return{title:t||'استمارة جديدة',on:true,msg:'شكراً لك! تم استلام ردك.',thank:'msg',url:'',bg:'#0e8aa3',btn:'#9be52f',btnT:'تأكيد الإرسال',mail:'',fields:[{id:1,t:'name',l:'الاسم الثلاثي واللقب',r:1,c:COL[0]},{id:2,t:'phone',l:'رقم الهاتف',r:1,c:COL[1]}],subs:[]}}
 function load(){S=window.INIT||null;
-if(!S)S={title:'مؤتمر تجمع النخب الوطنية',on:true,msg:'شكراً لك! تم استلام ردك.',thank:'url',url:'https://chat.whatsapp.com/BCwSBmdmLcoCEvGDk2ytsA',bg:'#0e8aa3',btn:'#9be52f',btnT:'تأكيد الإرسال',mail:'',fields:[{id:1,t:'name',l:'الاسم الثلاثي واللقب',r:1,c:COL[0]},{id:2,t:'phone',l:'رقم هاتفك واتساب',r:1,c:COL[1],p:'على سبيل المثال، 23'},{id:3,t:'short',l:'المنطقة',r:1,c:COL[2]},{id:4,t:'short',l:'المنصب الحالي',r:1,c:COL[3]},{id:5,t:'check',l:'هل انت مؤيد؟',o:['نعم'],c:COL[4]}],subs:[]};
+if(!S)S=NEWF();
 S.d=Object.assign({bg:S.bg||'#0e8aa3',logo:'',logoW:140,logoAlign:'center',logoMB:32,hideHead:0,layout:'auto',fw:752,pgV:14,pgH:10,radius:'round',hideShadow:0,lineGap:20,padV:12,padH:10,font:'Tahoma, Arial, sans-serif',fs:16,lblStyle:'500',lblColor:'#FFF4F4',lblPos:'top',inStyle:'frame',inBorder:'#C3CAD8',inBg:'#FFFFFF',inW:600,inH:48,btnBg:S.btn||'#9DE430',btnTx:'#FFFFFF',btnBorder:'#000000',btnBW:1,btnW:180,btnH:48,btnR:'soft',btnAlign:'center',pageColor:'#ECEDF3',pageImg:1,formColor:'#E3E3E3'},S.d||{});
 ids=Math.max(...S.fields.map(f=>f.id),1)+1}
-function save(){if(ADMIN){clearTimeout(st);st=setTimeout(()=>fetch('/api/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},S,{subs:[]}))}).catch(()=>{}),500)}document.getElementById('sv').textContent='تم حفظ جميع التغييرات في '+new Date().toLocaleTimeString('ar')}
+function save(){if(ADMIN&&FID){clearTimeout(st);st=setTimeout(doSave,500)}document.getElementById('sv').textContent='تم حفظ جميع التغييرات في '+new Date().toLocaleTimeString('ar')}
+function doSave(){st=0;return fetch('/api/forms/'+FID,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},S,{subs:[]}))}).catch(()=>{})}
+async function leave(){if(st){clearTimeout(st);await doSave()}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2000)}
 function toggleTheme(){const d=document.documentElement;d.dataset.theme=d.dataset.theme=='light'?'dark':'light'}
@@ -112,11 +153,16 @@ const css=`<style>.cv{font-family:${d.font};font-size:${d.fs}px;padding:${d.pgV}
 const bg=d.pageImg?`linear-gradient(135deg,${d.bg},${d.bg}aa 60%,#fff3)`:d.pageColor;
 const logo=d.logo&&!d.hideHead?`<div style="text-align:${d.logoAlign};margin-bottom:${d.logoMB}px;padding-top:14px${d.layout!='auto'?';flex:0 0 '+d.logoW+'px':''}"><img src="${d.logo}" style="width:${d.logoW}px;max-width:100%"></div>`:'';
 return`${css}<div class=cv style="background:${bg};display:flex;flex-direction:${d.layout=='auto'?'column':d.layout=='left'?'row-reverse':'row'};border-radius:6px">${logo}${formHTMLold(edit)}</div>`}
-function formHTMLold(edit){return`<div class="canvas" style="background:linear-gradient(135deg,${S.bg},${S.bg}aa 60%,#fff3)"><form class="card" id="theform" ${edit?'novalidate':''} onsubmit="return submitF(event)"><h1 ${edit?'onclick="cur=1;sub=\'gen\';render()"':''}>${esc(S.title)}</h1>${S.fields.map(f=>fieldHTML(f,edit)).join('')}<button class="sub" style="background:${S.btn}" ${edit?'type=button':''}>${esc(S.btnT)}</button></form></div>`}
-function render(){document.getElementById('ttl').firstChild.textContent=S.title;
+function formHTMLold(edit){return`<div class="canvas" style="background:linear-gradient(135deg,${S.bg},${S.bg}aa 60%,#fff3)">${S.d.cover?`<img class=cvr src="${S.d.cover}" ${edit?'onclick="OS=\'cov\';openDes()" style="cursor:pointer"':''}>`:''}<form class="card" id="theform" ${edit?'novalidate':''} onsubmit="return submitF(event)"><h1 ${edit?'onclick="cur=1;sub=\'gen\';render()"':''}>${esc(S.title)}</h1>${S.fields.map(f=>fieldHTML(f,edit)).join('')}<button class="sub" style="background:${S.btn}" ${edit?'type=button':''}>${esc(S.btnT)}</button></form></div>`}
+function render(){const list=ADMIN&&VIEW=='list',m=document.getElementById('main');
+document.getElementById('tt').textContent=list?'استمارتي':S.title;
+document.getElementById('back').style.display=ADMIN&&!list?'':'none';
+document.querySelector('.tabs').style.display=list?'none':'';
 [0,1,2,3].forEach(i=>document.getElementById('t'+i).className=i==cur&&!pv?'on':'');
-document.getElementById('bar').style.display=cur==0&&!pv?'block':'none';
-const m=document.getElementById('main');
+document.getElementById('bar').style.display=!list&&cur==0&&!pv?'block':'none';
+m.className='wrap'+(list||(cur==3&&!pv)?' wide':'');
+if(ADMIN&&!document.getElementById('fp')){const sb=document.getElementById('savebtn');if(sb)sb.style.display=list||cur==3?'none':'block'}
+if(list){formsView(m);return}
 if(pv){m.innerHTML=`<div style="margin-bottom:10px"><button class="btn g" onclick="pv=false;render()">← رجوع للتحرير</button></div>`+(S.on?formHTML(false):'<div class=box>النموذج معطّل حالياً.</div>');return}
 if(cur==0){m.innerHTML=formHTML(true)+`<p style="text-align:center"><button class=btn onclick="openEl()">＋ إضافة عنصر</button></p>`}
 else if(cur==1)settings(m);else if(cur==3)responsesView(m);else publish(m);}
@@ -139,7 +185,7 @@ const tmp={n:file.name,up:1};arr.push(tmp);UPN++;drawFL(fid);
 try{let blob=file,th='';
 if(type.startsWith('image/')&&type!='image/gif'){try{const im=await loadImg(file);if(file.size>4*1024*1024||Math.max(im.width,im.height)>4000){blob=await toJpeg(im,4000,.92);type='image/jpeg'}const tb=await toJpeg(im,260,.75);th=await b64(tb);tmp.th='data:image/jpeg;base64,'+th}catch(e){}}
 if(blob.size>12*1024*1024)throw new Error('size');
-const r=await fetch('/api/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:file.name,type,data:await b64(blob),thumb:th})});
+const r=await fetch('/api/f/'+SLUG+'/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:file.name,type,data:await b64(blob),thumb:th})});
 if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'err');
 const j=await r.json();tmp.id=j.id;delete tmp.up}catch(e){arr.splice(arr.indexOf(tmp),1);toast('تعذّر رفع '+file.name+(e.message=='size'?' (أكبر من 12MB)':''))}
 UPN--;drawFL(fid)}}
@@ -147,21 +193,69 @@ function isImg(x){return(x.t||'').startsWith('image/')||/\.(jpe?g|png|webp|gif|h
 function fparse(v){try{const a=JSON.parse(v||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}}
 function cell(f,v){if(f.t!='file')return esc(v);const l=fparse(v);if(!l.length)return'';return`<div class=fg>${l.map((x,i)=>isImg(x)?`<img class=th loading=lazy src="/api/file/${+x.id}?t=1" onclick="lb(${esc(JSON.stringify(l))},${i})">`:`<div class=th2 onclick="lb(${esc(JSON.stringify(l))},${i})">📄<small>${esc(x.n)}</small></div>`).join('')}</div>`}
 let LBL=[],LBI=0;
-function lb(l,i){LBL=l;LBI=i;lbDraw()}
+function lb(l,i){if(window.event)event.stopPropagation();LBL=l;LBI=i;lbDraw()}
 function lbClose(){const e=document.getElementById('lb');if(e)e.remove()}
 function lbGo(d){LBI=(LBI+d+LBL.length)%LBL.length;lbDraw()}
 function lbDraw(){const x=LBL[LBI];let e=document.getElementById('lb');if(!e){e=document.createElement('div');e.id='lb';document.body.appendChild(e)}
 const u='/api/file/'+(+x.id),img=isImg(x),pdf=x.t=='application/pdf'||/\.pdf$/i.test(x.n||'');
 e.innerHTML=`<div class=bar2><button onclick="lbClose()">✕</button><span style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.n)} (${LBI+1}/${LBL.length})</span>${LBL.length>1?`<button onclick="lbGo(-1)">›</button><button onclick="lbGo(1)">‹</button>`:''}<a href="${u}?dl=1">⬇ تحميل</a></div><div class=st>${img?`<img src="${u}" onclick="this.classList.toggle('full')">`:pdf?`<iframe src="${u}"></iframe>`:`<div style="color:#fff;text-align:center"><div style="font-size:70px">📄</div><p>لا يمكن معاينة هذا النوع هنا، حمّله لفتحه.</p></div>`}</div>`}
-let RQ='',RV='c';
-function responsesView(m){m.innerHTML=`<div class=box><h4>الردود (<span id=rn>${S.subs.length}</span>)</h4><input type=text id=rq class=di placeholder="🔍 بحث في الردود..." value="${esc(RQ)}" oninput="RQ=this.value;drawR()" style="width:100%;margin:6px 0"><div class=sg style="margin:8px 0"><div class="${RV=='c'?'on':''}" onclick="RV='c';responsesView(document.getElementById('main'))">بطاقات</div><div class="${RV=='t'?'on':''}" onclick="RV='t';responsesView(document.getElementById('main'))">جدول</div></div><p><button class=btn onclick="refreshR()">↻ تحديث</button> <button class=btn onclick="csv()">تصدير Excel</button></p></div><div id=rl></div>`;drawR();refreshR()}
-function refreshR(){fetch('/api/subs').then(r=>r.json()).then(a=>{if(Array.isArray(a)){S.subs=a;if(cur==3)drawR()}}).catch(()=>{})}
-function drawR(){const el=document.getElementById('rl');if(!el)return;const keys=S.fields.filter(f=>!['head','para','divider'].includes(f.t)),q=RQ.trim().toLowerCase();
-const txt=s=>(s._t+' '+keys.map(f=>f.t=='file'?fparse(s['f'+f.id]).map(x=>x.n).join(' '):(s['f'+f.id]||'')).join(' ')).toLowerCase();
-const rows=S.subs.map((s,i)=>({s,i})).filter(o=>!q||txt(o.s).includes(q)).reverse();const n=document.getElementById('rn');if(n)n.textContent=S.subs.length;
-if(!rows.length){el.innerHTML='<div class=box style="text-align:center;opacity:.8">لا توجد ردود'+(q?' مطابقة للبحث':' بعد')+'</div>';return}
-if(RV=='t'){el.innerHTML=`<div class=box><div class=sc><table><tr><th>#</th><th>الوقت</th>${keys.map(f=>`<th>${esc(f.l)}</th>`).join('')}</tr>${rows.map(o=>`<tr><td>${o.i+1}</td><td>${esc(o.s._t)}</td>${keys.map(f=>`<td>${cell(f,o.s['f'+f.id])}</td>`).join('')}</tr>`).join('')}</table></div></div>`;return}
-el.innerHTML=rows.map(o=>`<div class="box rc"><div class=rh><b>#${o.i+1}</b><span>${esc(o.s._t)}</span></div>${keys.map(f=>{const v=o.s['f'+f.id];if(f.t=='file'){const c=cell(f,v);return c?`<div class=rr><small>${esc(f.l)}</small>${c}</div>`:''}return v?`<div class=rr><small>${esc(f.l)}</small><div>${esc(v)}</div></div>`:''}).join('')}</div>`).join('')}
+const J=(u,m,b)=>fetch(u,{method:m||'GET',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined});
+const NF=n=>Number(n||0).toLocaleString('en-US'),FULL={dateStyle:'full',timeStyle:'short'};
+const DT=(t,o)=>new Date(t).toLocaleString('ar-u-nu-latn',o),RTF=new Intl.RelativeTimeFormat('ar-u-nu-latn',{numeric:'auto'});
+function ago(t){const s=(Date.now()-t)/1000;if(s<60)return'الآن';if(s<3600)return RTF.format(-Math.floor(s/60),'minute');if(s<86400)return RTF.format(-Math.floor(s/3600),'hour');if(s<604800)return RTF.format(-Math.floor(s/86400),'day');return DT(t,{dateStyle:'medium'})}
+const pager=(p,n,fn)=>n<2?'':`<div class=pg><button class=btn ${p<2?'disabled':''} onclick="${fn}(${p-1})">→ السابق</button><span>صفحة ${p} من ${n}</span><button class=btn ${p>=n?'disabled':''} onclick="${fn}(${p+1})">التالي ←</button></div>`;
+/* ===== قائمة الاستمارات (المدير) ===== */
+let FL={q:'',p:1},ft,FQ=0;
+function cleanUI(){['fp','des','dm','lb'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove()})}
+function showList(){cleanUI();VIEW='list';FID=0;SLUG='';cur=0;document.getElementById('savebtn').style.display='none';render()}
+function route(){const m=location.hash.match(/^#\/form\/(\d+)/);m?openForm(+m[1]):leave().then(showList)}
+async function openForm(id){await leave();const r=await J('/api/forms/'+id);if(!r.ok){toast('الاستمارة غير موجودة');location.hash='';return}
+const j=await r.json();cleanUI();FID=j.id;SLUG=j.slug;window.INIT=j.config;load();S.subs=[];VIEW='form';cur=0;sub=null;pv=false;sel=null;RQ='';RP=1;document.getElementById('savebtn').style.display='block';render()}
+function formsView(m){m.innerHTML=`<div class=hd2><h2>استمارتي</h2><button class=btn onclick="newForm()">＋ استمارة جديدة</button></div><div id=fs></div><input class=srch placeholder="🔍 ابحث باسم الاستمارة..." value="${esc(FL.q)}" oninput="fSearch(this.value)" style="margin-bottom:14px"><div id=fl></div><div id=fpg></div>`;loadForms()}
+function fSearch(v){clearTimeout(ft);ft=setTimeout(()=>{FL.q=v;FL.p=1;loadForms()},300)}
+function goF(p){FL.p=p;loadForms();scrollTo(0,0)}
+async function loadForms(){const n=++FQ,r=await J(`/api/forms?page=${FL.p}&limit=24&q=${encodeURIComponent(FL.q)}`);if(n!=FQ||VIEW!='list')return;if(!r.ok)return;
+const j=await r.json(),el=document.getElementById('fl');if(!el)return;if(FL.p>j.pages){FL.p=j.pages;return loadForms()}
+document.getElementById('fs').innerHTML=`<p style="margin:0 0 12px;color:#556">${NF(j.total)} استمارة${FL.q?' مطابقة':''} · ${NF(j.subsTotal)} رد إجمالاً</p>`;
+el.innerHTML=j.items.length?`<div class=fgrid>${j.items.map(f=>`<div class="fc ${f.on===false?'off':''}" onclick="location.hash='#/form/${f.id}'"><div style="display:flex;gap:8px;justify-content:space-between;align-items:flex-start"><h3>${esc(f.title||'بدون عنوان')}</h3><span class="chip ${f.on===false?'off':''}">${f.on===false?'معطّلة':'نشطة'}</span></div><div class=meta><span>📋 ${NF(f.subs)} رد</span><span>${DT(f.created,{dateStyle:'medium'})}</span></div><div class=acts onclick="event.stopPropagation()"><button class=btn onclick="copyLink('${f.slug}')">🔗 الرابط</button><button class="btn g" onclick="dupForm(${f.id})">نسخ</button><button class="btn r" onclick="delForm(${f.id},${f.subs})">حذف</button></div></div>`).join('')}</div>`:`<div class=box style="text-align:center;padding:40px;color:#556">${FL.q?'لا توجد استمارات مطابقة':'لا توجد استمارات بعد. أنشئ أول استمارة من الزر أعلاه.'}</div>`;
+document.getElementById('fpg').innerHTML=pager(FL.p,j.pages,'goF')}
+async function newForm(){const t=prompt('اسم الاستمارة:','استمارة جديدة');if(t===null)return;const r=await J('/api/forms','POST',NEWF(t.trim()||'استمارة جديدة'));if(!r.ok)return toast('❌ تعذّر الإنشاء');location.hash='#/form/'+(await r.json()).id}
+async function dupForm(id){const r=await J('/api/forms/'+id);if(!r.ok)return;const c=(await r.json()).config;c.title=(c.title||'')+' (نسخة)';if((await J('/api/forms','POST',c)).ok){toast('✅ تم النسخ');FL.p=1;loadForms()}}
+async function delForm(id,n){if(!confirm('حذف هذه الاستمارة نهائياً'+(n?' مع '+n+' رد وملفاتها':'')+'؟ لا يمكن التراجع.'))return;if(id==FID){clearTimeout(st);st=0}const r=await J('/api/forms/'+id,'DELETE');if(!r.ok)return toast('❌ تعذّر الحذف');toast('تم الحذف');if(VIEW=='form')location.hash='';else loadForms()}
+function copyLink(s){navigator.clipboard&&navigator.clipboard.writeText(location.origin+'/f/'+s);toast('تم نسخ الرابط')}
+/* ===== الردود ===== */
+let RQ='',RV='c',RP=1,R={items:[],total:0,pages:1},rq=0,rt,DI=0;
+const keysOf=()=>S.fields.filter(f=>!['head','para','divider'].includes(f.t)),tmOf=s=>s.data._ts||Date.parse(s.created);
+const pri=()=>{const k=keysOf();return k.find(f=>f.t=='name')||k.find(f=>f.t=='short')||k[0]};
+function responsesView(m){m.innerHTML=`<div id=rs class=stg></div><div class=box style="margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class=srch style="flex:1;min-width:180px" placeholder="🔍 ابحث في الردود..." value="${esc(RQ)}" oninput="rSearch(this.value)"><div class=sg style="min-width:170px"><div class="${RV=='c'?'on':''}" onclick="rView('c')">بطاقات</div><div class="${RV=='t'?'on':''}" onclick="rView('t')">جدول</div></div><button class=btn onclick="loadR();loadStats()">↻</button><button class=btn onclick="csv()">⬇ Excel</button></div><div id=rl></div><div id=rpg></div>`;loadStats();loadR()}
+function rSearch(v){clearTimeout(rt);rt=setTimeout(()=>{RQ=v;RP=1;loadR()},300)}
+function rView(v){RV=v;responsesView(document.getElementById('main'))}
+function goR(p){RP=p;loadR();scrollTo(0,0)}
+async function loadStats(){const r=await J(`/api/forms/${FID}/stats`);if(!r.ok)return;const s=await r.json(),el=document.getElementById('rs');if(!el)return;const mx=Math.max(1,...s.days);
+el.innerHTML=`<div class=stt><b>${NF(s.total)}</b><span>إجمالي الردود</span></div><div class=stt><b>${NF(s.today)}</b><span>اليوم</span></div><div class=stt><b>${NF(s.week)}</b><span>آخر 7 أيام</span></div><div class=stt><span>آخر 14 يوماً</span><div class=spk>${s.days.map(c=>`<i style="height:${Math.max(4,c/mx*100)}%" title="${c}"></i>`).join('')}</div></div>`}
+async function loadR(){const n=++rq,r=await J(`/api/forms/${FID}/subs?page=${RP}&limit=25&q=${encodeURIComponent(RQ)}`);if(n!=rq||!r.ok)return;R=await r.json();if(RP>R.pages){RP=R.pages;return loadR()}drawR()}
+function tcell(f,v){return f.t=='file'?cell(f,v):esc(v)}
+function drawR(){const el=document.getElementById('rl');if(!el)return;const keys=keysOf(),P=pri(),ph=keys.find(f=>f.t=='phone'),em=keys.find(f=>f.t=='email');
+if(!R.items.length){el.innerHTML=`<div class=box style="text-align:center;color:#667;padding:36px">${RQ?'لا توجد ردود مطابقة للبحث':'لا توجد ردود بعد'}</div>`;document.getElementById('rpg').innerHTML='';return}
+if(RV=='t')el.innerHTML=`<div class=tw><table><thead><tr><th>#</th><th>الوقت</th>${keys.map(f=>`<th>${esc(f.l)}</th>`).join('')}</tr></thead><tbody>${R.items.map((s,i)=>`<tr onclick="det(${i})"><td>${s.n}</td><td title="${esc(DT(tmOf(s),FULL))}">${ago(tmOf(s))}</td>${keys.map(f=>`<td ${f.t=='file'?'':`title="${esc(s.data['f'+f.id])}"`}>${tcell(f,s.data['f'+f.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+else el.innerHTML=`<div class=rgrid>${R.items.map((s,i)=>card(s,i,keys,P,ph,em)).join('')}</div>`;
+document.getElementById('rpg').innerHTML=`<p style="text-align:center;color:#667;font-size:13px;margin:12px 0 0">عرض ${NF((RP-1)*25+1)}–${NF((RP-1)*25+R.items.length)} من ${NF(R.total)}</p>`+pager(RP,R.pages,'goR')}
+const nameOf=(s,P)=>(P&&s.data['f'+P.id])||'رد #'+s.n,avc=n=>COL[(n.codePointAt(0)||0)%COL.length];
+function card(s,i,keys,P,ph,em){const d=s.data,nm=nameOf(s,P),sec=[ph,em].filter(Boolean).map(f=>d['f'+f.id]).filter(Boolean).join(' · '),skip=[P,ph,em],rows=keys.filter(f=>!skip.includes(f)&&f.t!='file'&&d['f'+f.id]).slice(0,3),fl=keys.filter(f=>f.t=='file').map(f=>cell(f,d['f'+f.id])).join('');
+return`<div class=rcd onclick="det(${i})"><div class=rtop><div class=av style="background:${avc(nm)}">${esc([...nm][0])}</div><div class=rt><b>${esc(nm)}</b><small>${esc(sec)}</small></div><div class=rnn><b>#${s.n}</b>${ago(tmOf(s))}</div></div>${rows.length?`<div class=rkv>${rows.map(f=>`<div><small>${esc(f.l)}</small><span>${esc(d['f'+f.id])}</span></div>`).join('')}</div>`:''}${fl?`<div class=rkv>${fl}</div>`:''}</div>`}
+function vHTML(f,v){if(f.t=='file')return cell(f,v)||'<span class=e>—</span>';if(!v)return'<span class=e>—</span>';
+if(f.t=='check')return`<div class=tags>${v.split('، ').map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+if(f.t=='email')return`<a href="mailto:${esc(v)}">${esc(v)}</a>`;if(f.t=='phone')return`<a href="tel:${esc(v)}" dir=ltr>${esc(v)}</a>`;
+if(f.t=='rating'){const n=Math.min(5,+v||0);return`<span style="color:#f5a200;font-size:20px">${'★'.repeat(n)}<span style="color:#ddd">${'★'.repeat(5-n)}</span></span>`}return esc(v)}
+function det(i){DI=i;detDraw()}
+function dClose(){const e=document.getElementById('dm');if(e)e.remove()}
+function detGo(d){if(DI+d<0||DI+d>=R.items.length)return;DI+=d;detDraw()}
+function detDraw(){const s=R.items[DI];if(!s)return;const keys=keysOf(),d=s.data,nm=nameOf(s,pri());let e=document.getElementById('dm');
+if(!e){e=document.createElement('div');e.id='dm';e.onclick=ev=>{if(ev.target==e)dClose()};document.body.appendChild(e)}
+e.innerHTML=`<div class=dp><div class=dph><div class=av style="background:${avc(nm)}">${esc([...nm][0])}</div><div class=rt><b>${esc(nm)}</b><small>#${s.n} · ${esc(DT(tmOf(s),FULL))}</small></div><span class=x onclick="dClose()">✕</span></div><div class=dpb>${keys.map(f=>`<div class=dpr><small>${esc(f.l)}</small><div class=v>${vHTML(f,d['f'+f.id])}</div></div>`).join('')}</div><div class=dpf><button class=btn ${DI<1?'disabled':''} onclick="detGo(-1)">→</button><span class=mid>${DI+1} / ${R.items.length}</span><button class=btn ${DI>=R.items.length-1?'disabled':''} onclick="detGo(1)">←</button><button class="btn g" onclick="detCopy()">نسخ</button><button class="btn r" onclick="detDel()">حذف</button></div></div>`}
+function detCopy(){const s=R.items[DI],t=keysOf().map(f=>f.t=='file'?'':f.l+': '+(s.data['f'+f.id]||'')).filter(Boolean).join('\n');navigator.clipboard&&navigator.clipboard.writeText(t);toast('تم النسخ')}
+async function detDel(){const s=R.items[DI];if(!s||!confirm('حذف هذا الرد؟'))return;const r=await J(`/api/forms/${FID}/subs/${s.id}`,'DELETE');if(!r.ok)return toast('❌ تعذّر الحذف');dClose();toast('تم الحذف');loadStats();loadR()}
+document.addEventListener('keydown',e=>{if(!document.getElementById('dm')||document.getElementById('lb'))return;if(e.key=='Escape')dClose();else if(e.key=='ArrowRight')detGo(-1);else if(e.key=='ArrowLeft')detGo(1)});
 function tb(id,edit){if(!edit||sel!=id)return'';return`<div class="tb"><button onclick="mv(${id},-1)" aria-label="أعلى">▲</button><button onclick="mv(${id},1)" aria-label="أسفل">▼</button><button onclick="editor(${id})" aria-label="إعدادات">⚙</button><button class="dl2" onclick="confirm('حذف هذا الحقل؟')&&del(${id})" aria-label="حذف">🗑</button></div>`}
 function pick(id){sel=id;render()}
 const PRE={'الأيام':['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'],'الأشهر':['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],'نعم / لا':['نعم','لا'],'الجنس':['ذكر','أنثى'],'المحافظات العراقية':['بغداد','البصرة','نينوى','أربيل','السليمانية','دهوك','كركوك','الأنبار','النجف','كربلاء','بابل','ديالى','صلاح الدين','ذي قار','ميسان','واسط','المثنى','القادسية'],'أرقام 1-10':Array.from({length:10},(_,i)=>String(i+1))};
@@ -200,6 +294,7 @@ s.innerHTML=h;s.className='sheet open'}
 function openDes(){let s=document.getElementById('des');if(!s){s=document.createElement('div');s.id='des';s.className='dsheet';document.body.appendChild(s)}
 const d=S.d,C=ctl,seg3=[['right','يمين'],['center','وسط'],['left','يسار']],rad=[['round','مدور'],['soft','ناعم'],['sq','حاد']];
 const SEC=[
+['cov','🖼','صورة الغلاف',(d.cover?`<img src="${d.cover}" style="width:100%;border-radius:6px"><button class="btn r" style="margin-top:8px" onclick="sd('cover','',1)">حذف الغلاف</button>`:'')+`<label class=dl>${d.cover?'تغيير الصورة':'اختيار صورة'}</label><input type=file accept="image/*" onchange="coverPick(this)"><small style="opacity:.8;display:block;margin-top:6px">بعد الاختيار تحدّد الجزء الظاهر من الصورة.</small>`],
 ['logo','＋','الشعار',(d.logo?`<img src="${d.logo}" style="width:100%;max-height:120px;object-fit:contain;background:#434a61;border-radius:6px"><button class="btn r" onclick="sd('logo','',1)">حذف الشعار</button>`:'')+`<label class=dl>إضافة شعار</label><input type=file accept="image/*" onchange="logoUp(this)">`+C('r','حجم الشعار','logoW',40,752)+C('s','مكان الشعار','logoAlign',seg3)+C('n','الهامش السفلي','logoMB')+C('k','إخفاء الشعار','hideHead')],
 ['lay','▦','تخطيط الصفحة',C('s','','layout',[['auto','التلقائي'],['right','مقسّم إلى اليمين'],['left','مقسّم إلى اليسار']])+C('n','عرض النموذج','fw')+C('n','الحشو العمودي','pgV')+C('n','الحشو الأفقي','pgH')+C('s','نصف قطر الزوايا','radius',rad)+C('k','إخفاء ظل النموذج','hideShadow')+C('r','المسافة بين الخطوط','lineGap',0,40)+C('n','الحشو العمودي للحقل','padV')+C('n','الحشو الأفقي للحقل','padH')],
 ['txt','T','أنماط النصوص',`<label class=dl>مجموعة الخط</label><select class=di onchange="sd('font',FONTS[this.value])">${FONTS.map((f,i)=>`<option value=${i} ${d.font==f?'selected':''}>${f.split(',')[0].replace(/'/g,'')}</option>`).join('')}</select>`+C('r','الحجم الأساسي للخط','fs',8,24)+C('s','نمط التسمية','lblStyle',[['400','خفيف'],['500','متوسط'],['700','عريض']])+C('c','لون التسمية','lblColor')+C('s','ترتيب أسماء الخانات','lblPos',[['top','أعلى'],['side','جانبي']])],
@@ -207,25 +302,39 @@ const SEC=[
 ['btn','▬','زر',`<label class=dl>نص الزر</label><input class=di value="${esc(S.btnT)}" oninput="S.btnT=this.value;save();render()">`+C('c','الخلفية','btnBg')+C('c','لون النص','btnTx')+C('c','لون الحدود','btnBorder')+C('n','عرض الحدود','btnBW')+C('n','العرض','btnW')+C('n','الارتفاع','btnH')+C('s','نصف قطر الزوايا','btnR',rad)+C('s','المحاذاة','btnAlign',seg3)]];
 s.innerHTML=`<div class=dh><span onclick="document.getElementById('des').remove()">✕</span><b>التصميم</b></div><div class=dbody><label class=dl>الثيمات</label><div class=th>${THEMES.map((t,i)=>`<div onclick="theme(${i})" style="background:${t[0]};border-color:${t[1]}"><span style="background:${t[3]};color:${t[2]=='#ffffff'?'#222':t[2]}">A</span></div>`).join('')}</div>`+C('c','لون الصفحة','pageColor')+C('k','استخدام صورة الصفحة (خلفية متدرجة)','pageImg')+C('c','لون الخلفية المتدرجة','bg')+C('c','لون النموذج','formColor')+SEC.map(x=>`<div class=ds onclick="OS=OS=='${x[0]}'?'':'${x[0]}';rd()"><b>${x[2]}</b><i style="font-style:normal">${x[1]}</i><span>${OS==x[0]?'⌃':'⌄'}</span></div>${OS==x[0]?`<div class=db>${x[3]}</div>`:''}`).join('')+`<button class=btn style="width:100%;margin:14px 0" onclick="toast('تم الحفظ')">حفظ كثيم</button></div>`}
 function openDesOld(){const s=document.getElementById('sheet');s.innerHTML=`<h3><span onclick="closeSheet()" style="cursor:pointer">✕</span><span>المصمم</span></h3><div style="padding:16px;line-height:2.6">لون الخلفية<br><input type=color value="${S.bg}" oninput="S.bg=this.value;save();render()" style="width:100%;height:44px"><br>لون زر الإرسال<br><input type=color value="${S.btn}" oninput="S.btn=this.value;save();render()" style="width:100%;height:44px"><br>نص الزر<br><input type=text value="${esc(S.btnT)}" oninput="S.btnT=this.value;save();render()" style="width:100%;padding:10px;border-radius:6px;border:0"></div>`;s.className='sheet open'}
+/* ===== قص صورة الغلاف (نسبة 4:1) ===== */
+let CR=null;
+function coverPick(inp){const f=inp.files[0];inp.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{CR={im,u,z:1,x:0,y:0,w:0,dw:1};cropOpen()};im.onerror=()=>{URL.revokeObjectURL(u);toast('تعذّر قراءة الصورة')};im.src=u}
+function cropOpen(){let e=document.getElementById('cr');if(e)e.remove();e=document.createElement('div');e.id='cr';
+e.innerHTML=`<div class=crb><div class=crh><b>صورة الغلاف</b><span onclick="cropClose()">✕</span></div><div class=crs><img id=cri src="${CR.u}" draggable=false><div id=crf></div></div><p class=crn>اسحب الإطار لاختيار الجزء الظاهر، وغيّر حجمه بالشريط</p><input type=range id=crz min=30 max=100 value=100 style="width:100%" oninput="CR.z=this.value/100;cropFit()"><div class=cra><button class=btn onclick="cropSave()">حفظ</button><button class="btn g" onclick="cropClose()">إلغاء</button></div></div>`;
+document.body.appendChild(e);const im=document.getElementById('cri'),f=document.getElementById('crf');let d=null;
+im.onload=()=>cropFit(1);if(im.complete&&im.naturalWidth)cropFit(1);
+f.onpointerdown=ev=>{d={x:ev.clientX-CR.x,y:ev.clientY-CR.y};f.setPointerCapture(ev.pointerId)};
+f.onpointermove=ev=>{if(!d)return;CR.x=ev.clientX-d.x;CR.y=ev.clientY-d.y;cropFit()};
+f.onpointerup=()=>{d=null}}
+function cropFit(c){const im=document.getElementById('cri'),f=document.getElementById('crf');if(!im||!f||!CR)return;const dw=im.clientWidth,dh=im.clientHeight,w=Math.min(dw,dh*4)*CR.z,h=w/4;
+if(c){CR.z=1;CR.x=(dw-w)/2;CR.y=(dh-h)/2}CR.x=Math.max(0,Math.min(dw-w,CR.x));CR.y=Math.max(0,Math.min(dh-h,CR.y));
+Object.assign(f.style,{width:w+'px',height:h+'px',left:CR.x+'px',top:CR.y+'px'});CR.w=w;CR.dw=dw}
+function cropSave(){const im=CR.im,k=im.naturalWidth/CR.dw,ow=Math.min(1600,Math.round(CR.w*k)),oh=Math.round(ow/4),c=document.createElement('canvas');c.width=ow;c.height=oh;
+c.getContext('2d').drawImage(im,CR.x*k,CR.y*k,CR.w*k,CR.w/4*k,0,0,ow,oh);const u=c.toDataURL('image/jpeg',.85);cropClose();sd('cover',u,1)}
+function cropClose(){const e=document.getElementById('cr');if(e)e.remove();if(CR){URL.revokeObjectURL(CR.u);CR=null}}
 function closeSheet(){document.getElementById('sheet').className='sheet'}
 function preview(){FUP={};UPN=0;pv=true;sel=null;document.getElementById('ed').className='ed';document.getElementById('bar').style.display='none';render();scrollTo(0,0)}
 function settings(m){
 const hd=(t,s)=>`<div class=sh><a onclick="sub=null;render()">‹</a><div><b>${t}</b><br><small>${s}</small></div></div>`;
 if(!sub){const it=[['gen','⚙','إعدادات النموذج','تخصيص حالة النموذج والخصائص'],['cond','⑂','القواعد الشرطية','إعداد المنطق الشرطي'],['mail','✉','إشعارات البريد الإلكتروني','إرسال الرد الآلي والإشعارات'],['not','🔔','إشعارات','تلقي إشعارات الإرسال'],['int','🧩','التكاملات','ربط النموذج مع التطبيقات الأخرى'],['thx','✔','صفحة الشكر','إظهار الصفحة بعد الاستجابة']];
 m.innerHTML=`<div class=menu>${it.map(i=>`<div class=m onclick="sub='${i[0]}';render()"><span>${i[1]}</span><div><b>${i[2]}</b><small>${i[3]}</small></div></div>`).join('')}</div>`;return}
-if(sub=='gen')m.innerHTML=hd('إعدادات النموذج','تخصيص حالة النموذج والخصائص')+`<div class=box><h4>العنوان</h4>أدخل اسم النموذج<input type=text value="${esc(S.title)}" oninput="S.title=this.value;save();document.getElementById('ttl').firstChild.textContent=this.value"></div><div class=box><h4>حالة النموذج</h4>تفعيل نموذجك أو تعطيله<select onchange="S.on=this.value=='1';save()"><option value=1 ${S.on?'selected':''}>تفعيل – النموذج مرئي ويستقبل الطلبات</option><option value=0 ${S.on?'':'selected'}>تعطيل</option></select></div><div class=box><h4>حذف كل الردود</h4><button class="btn r" onclick="if(confirm('حذف جميع الردود؟')){fetch('/api/subs',{method:'DELETE'}).then(()=>{S.subs=[];toast('تم الحذف')})}">حذف الردود</button></div>`;
+if(sub=='gen')m.innerHTML=hd('إعدادات النموذج','تخصيص حالة النموذج والخصائص')+`<div class=box><h4>العنوان</h4>أدخل اسم النموذج<input type=text value="${esc(S.title)}" oninput="S.title=this.value;save();document.getElementById('tt').textContent=this.value"></div><div class=box><h4>حالة النموذج</h4>تفعيل نموذجك أو تعطيله<select onchange="S.on=this.value=='1';save()"><option value=1 ${S.on?'selected':''}>تفعيل – النموذج مرئي ويستقبل الطلبات</option><option value=0 ${S.on?'':'selected'}>تعطيل</option></select></div><div class=box><h4>حذف كل الردود</h4><button class="btn r" onclick="if(confirm('حذف جميع الردود؟')){fetch('/api/forms/'+FID+'/subs',{method:'DELETE'}).then(()=>toast('تم الحذف'))}">حذف الردود</button></div><div class=box><h4>حذف الاستمارة</h4>تُحذف الاستمارة مع كل ردودها وملفاتها نهائياً.<p><button class="btn r" onclick="delForm(FID,0)">حذف الاستمارة</button></p></div>`;
 else if(sub=='thx')m.innerHTML=hd('صفحة الشكر','يحدد الإجراء بعد إرسال النموذج')+`<label class=rad><input type=radio name=th ${S.thank=='msg'?'checked':''} onchange="S.thank='msg';save();render()">إظهار صفحة الشكر بعد الإرسال</label><label class=rad><input type=radio name=th ${S.thank=='url'?'checked':''} onchange="S.thank='url';save();render()">إعادة التوجيه إلى رابط خارجي بعد الإرسال</label>`+(S.thank=='url'?`<div class=box><h4>إدخال رابط</h4><input type=url dir=ltr placeholder="https://chat.whatsapp.com/..." value="${esc(S.url)}" oninput="S.url=this.value;save()"></div>`:`<div class=box><h4>رسالة الشكر</h4><textarea rows=3 oninput="S.msg=this.value;save()">${esc(S.msg)}</textarea></div>`);
 else if(sub=='mail')m.innerHTML=hd('إشعارات البريد الإلكتروني','الرد الآلي والإشعارات')+`<div class=box><h4>بريد استلام الإشعارات</h4><input type=text dir=ltr value="${esc(S.mail)}" oninput="S.mail=this.value;save()"><small>سيُحفظ العنوان (الإرسال الفعلي يتطلب خادماً).</small></div>`;
 else if(sub=='int')m.innerHTML=hd('التكاملات','ربط النموذج مع التطبيقات الأخرى')+`<div class=box><input type=text placeholder="ابحث..." oninput="document.querySelectorAll('.ig').forEach(e=>e.style.display=e.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none')">${['Microsoft Excel','Google Sheets','Zapier','WhatsApp','Telegram'].map(x=>`<div class=ig style="padding:16px 0;border-bottom:1px solid #ddd"><b>${x}</b><br><small>مزامنة الردود تلقائياً (يُستخدم تصدير CSV حالياً)</small></div>`).join('')}</div>`;
 else m.innerHTML=hd('قريباً','هذه الميزة قيد التطوير')+`<div class=box>هذا القسم جاهز للتوسعة.</div>`}
-let DB=null,pl=0,ADMIN=false,st;
-function pull(){if(!ADMIN||pl)return;pl=1;fetch('/api/subs').then(r=>r.json()).then(a=>{if(a.length!=S.subs.length){S.subs=a;if(cur==3&&!pv)drawR();else if(cur==2&&!pv)render()}}).catch(()=>{}).then(()=>{pl=0})}
-function pullOld(){if(!DB||pl)return;pl=1;DB.collection('subs').get().then(s=>{const a=s.docs.map(d=>d.data()).sort((x,y)=>(x._ts||0)-(y._ts||0));if(a.length!=S.subs.length){S.subs=a;save();if(cur==2&&!pv)render()}}).catch(()=>{}).then(()=>{pl=0})}
-function publish(m){pull();const url=location.origin+'/';
-const keys=S.fields.filter(f=>!['head','para','divider'].includes(f.t));
-m.innerHTML=`<div class=box><h4>رابط النموذج</h4><input type=text dir=ltr readonly value="${esc(url)}" onclick="this.select()"><p><button class=btn onclick="navigator.clipboard&&navigator.clipboard.writeText('${url}');toast('تم النسخ')">نسخ الرابط</button> <button class=btn onclick="preview()">معاينة</button></p></div>
-<div class=box><h4>الردود</h4><p>عدد الردود: <b>${S.subs.length}</b></p><button class=btn onclick="tab(3)">📋 فتح قسم الردود</button> <button class=btn onclick="csv()">تصدير Excel (xlsx)</button></div>`}
-function csv(){location.href='/api/export.xlsx'}
+let DB=null,pl=0,ADMIN=false,st,FID=0,SLUG='',VIEW='list';
+function publish(m){const url=location.origin+'/f/'+SLUG;
+m.innerHTML=`<div class=box><h4>رابط النموذج</h4><input type=text dir=ltr readonly value="${esc(url)}" onclick="this.select()"><p><button class=btn onclick="copyLink('${SLUG}')">نسخ الرابط</button> <button class=btn onclick="preview()">معاينة</button></p></div>
+<div class=box><h4>الردود</h4><p>عدد الردود: <b id=pc>…</b></p><button class=btn onclick="tab(3)">📋 فتح قسم الردود</button> <button class=btn onclick="csv()">تصدير Excel (xlsx)</button></div>`;
+J(`/api/forms/${FID}/stats`).then(r=>r.json()).then(s=>{const e=document.getElementById('pc');if(e)e.textContent=NF(s.total)}).catch(()=>{})}
+function csv(){location.href='/api/forms/'+FID+'/export.xlsx'}
 async function csvOld(){const keys=S.fields.filter(f=>!['head','para','divider'].includes(f.t));const rows=[['الوقت',...keys.map(f=>f.l)]].concat(S.subs.map(s=>[s._t,...keys.map(f=>s['f'+f.id]||'')]));const ws=XLSX.utils.aoa_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'المسجلين');wb.Workbook={Views:[{RTL:true}]};const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});const blob=new Blob([out]);try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:'registrants.xlsx',data:blob})}catch(e){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='registrants.xlsx';a.click()}}
 function csvOld(){const keys=S.fields.filter(f=>!['head','para','divider'].includes(f.t));const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
 const t='\ufeff'+[['الوقت',...keys.map(f=>f.l)].map(q).join(',')].concat(S.subs.map(s=>[s._t,...keys.map(f=>s['f'+f.id])].map(q).join(','))).join('\n');
@@ -233,12 +342,14 @@ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{typ
 function submitF(e){e.preventDefault();if(!pv)return false;if(UPN>0){alert('انتظر اكتمال رفع الملفات');return false}const miss=S.fields.find(f=>f.t=='file'&&f.r&&!(FUP[f.id]||[]).some(x=>x.id));if(miss){alert('يرجى رفع ملف: '+miss.l);return false}const fd=new FormData(e.target),r={_t:new Date().toLocaleString('ar')};
 S.fields.forEach(f=>{const v=fd.getAll('f'+f.id).map(x=>x=='__o'?((document.querySelector('[data-o="'+f.id+'"]')||{}).value||'أخرى'):x);r['f'+f.id]=v.join('، ')});r._ts=Date.now();
 const fin=()=>{if(S.thank=='url'&&S.url){const u=/^https?:/.test(S.url)?S.url:'https://'+S.url.replace(/^\/+/,'');document.getElementById('main').innerHTML=`<div class=box style="text-align:center;padding:40px"><div style="font-size:50px">✅</div><h3>تم تسجيلك بنجاح</h3><p>جارٍ تحويلك إلى مجموعة واتساب...</p><a class=btn style="display:inline-block;text-decoration:none" href="${esc(u)}" target=_blank rel=noopener>انضم إلى مجموعة واتساب</a></div>`;try{(window.top||window).location.href=u}catch(x){try{location.href=u}catch(y){}}}
-else document.getElementById('main').innerHTML=`<div class=box style="text-align:center;padding:40px"><div style="font-size:50px">✅</div><h3>${esc(S.msg)}</h3><button class=btn onclick="preview()">إرسال رد آخر</button></div>`};if(1){Promise.race([fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)}),new Promise(x=>setTimeout(x,6000))]).then(async x=>{if(x&&x.status==409){const j=await x.json();alert('هذه القيمة مسجّلة مسبقاً: '+(j.label||''));return}fin()}).catch(()=>fin())}else fin();return false}
-async function saveNow(){if(!ADMIN)return;clearTimeout(st);const bs=[...document.querySelectorAll('#savebtn,.psave')];bs.forEach(x=>{x.disabled=true;x.textContent='جارٍ الحفظ...'});try{const r=await fetch('/api/form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},S,{subs:[]}))});if(r.ok){toast('✅ تم الحفظ بنجاح');document.getElementById('sv').textContent='تم الحفظ في '+new Date().toLocaleTimeString('ar')}else if(r.status==401){toast('انتهت الجلسة، سجّل الدخول مجدداً');setTimeout(()=>location.reload(),1500)}else toast('❌ فشل الحفظ')}catch(e){toast('❌ تعذّر الاتصال بالخادم')}bs.forEach(x=>{x.disabled=false;x.textContent='💾 حفظ'})}
+else document.getElementById('main').innerHTML=`<div class=box style="text-align:center;padding:40px"><div style="font-size:50px">✅</div><h3>${esc(S.msg)}</h3><button class=btn onclick="preview()">إرسال رد آخر</button></div>`};if(1){Promise.race([fetch('/api/f/'+SLUG+'/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)}),new Promise(x=>setTimeout(x,6000))]).then(async x=>{if(x&&x.status==409){const j=await x.json();alert('هذه القيمة مسجّلة مسبقاً: '+(j.label||''));return}fin()}).catch(()=>fin())}else fin();return false}
+async function saveNow(){if(!ADMIN)return;clearTimeout(st);const bs=[...document.querySelectorAll('#savebtn,.psave')];bs.forEach(x=>{x.disabled=true;x.textContent='جارٍ الحفظ...'});try{const r=await fetch('/api/forms/'+FID,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},S,{subs:[]}))});if(r.ok){toast('✅ تم الحفظ بنجاح');document.getElementById('sv').textContent='تم الحفظ في '+new Date().toLocaleTimeString('ar')}else if(r.status==401){toast('انتهت الجلسة، سجّل الدخول مجدداً');setTimeout(()=>location.reload(),1500)}else toast('❌ فشل الحفظ')}catch(e){toast('❌ تعذّر الاتصال بالخادم')}bs.forEach(x=>{x.disabled=false;x.textContent='💾 حفظ'})}
 async function boot(){ADMIN=location.pathname.startsWith('/admin');if(!ADMIN)document.body.classList.add('pub');
-try{const r=await fetch('/api/form');const c=await r.json();if(c&&c.fields)window.INIT=c}catch(e){}
-if(ADMIN){const m=await fetch('/api/me');if(!m.ok){loginUI();return}document.getElementById('savebtn').style.display='block'}
-load();S.subs=[];if(!ADMIN)pv=true;render();if(ADMIN)pull()}
+if(ADMIN){const m=await fetch('/api/me');if(!m.ok){loginUI();return}window.onhashchange=route;route();return}
+const mt=location.pathname.match(/^\/f\/([^/]+)/);SLUG=mt?mt[1]:'';
+try{const r=await fetch('/api/f/'+SLUG);if(r.ok){const c=await r.json();if(c&&c.fields)window.INIT=c}}catch(e){}
+if(!window.INIT){document.getElementById('main').innerHTML='<div class=box style="margin-top:40px;text-align:center;padding:40px">الاستمارة غير متاحة أو الرابط غير صحيح.</div>';return}
+load();S.subs=[];pv=true;document.title=S.title||'استمارة';render()}
 function loginUI(){document.getElementById('main').innerHTML=`<div class=box style="margin-top:40px"><h4>تسجيل دخول المدير</h4><input type=password id=pw placeholder="كلمة المرور" style="width:100%;padding:12px;border:1px solid #c8cee8;border-radius:6px"><p><button class=btn onclick="login()">دخول</button></p></div>`}
 async function login(){const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('pw').value})});if(r.ok)location.reload();else toast('كلمة المرور خاطئة')}
 boot();
