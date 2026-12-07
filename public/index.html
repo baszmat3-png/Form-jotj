@@ -16,6 +16,7 @@
 .card h1{color:#fff;font-size:28px;margin:6px 6px 16px;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:14px}
 .f{border-radius:18px;padding:18px;margin:18px 0;color:#fff;position:relative}
 .f.sel{outline:3px dashed #fff}
+.tb{display:flex;justify-content:center;gap:14px;margin:-34px 0 6px;position:relative;z-index:5}.tb button{width:50px;height:50px;border-radius:50%;border:0;background:#343a52;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.4)}.tb button.dl2{background:#e02424}
 .f label.l{display:block;margin-bottom:10px;font-size:17px}.req{color:red;margin-inline-start:6px}
 .f input[type=text],.f input[type=email],.f input[type=tel],.f input[type=number],.f input[type=date],.f textarea,.f select{width:100%;padding:14px;border:1px solid #ccc;border-radius:6px;font-size:16px;background:#fff;color:#000;font-family:inherit}
 .f .o{display:flex;gap:8px;align-items:center;margin:8px 0}.f .o input{width:22px;height:22px}
@@ -69,7 +70,7 @@ let sub=null;
 function fieldHTML(f,edit){if(f.hid&&!edit)return`<input type=hidden name="f${f.id}" value="${esc(f.def||'')}">`;const n='f'+f.id,rq=f.r?'required':'',st=`style="background:${f.c}"`,L=(f.hl?'':`<label class="l">${esc(f.l)}${f.r?'<span class=req>*</span>':''}</label>`)+(f.sub?`<small style="display:block;margin:-4px 0 10px;opacity:.9">${esc(f.sub)}</small>`:'');let b='';
 switch(f.t){case'divider':return`<hr style="border:0;border-top:1px solid #fff8;margin:24px 0" ${edit?`onclick="pick(${f.id})"`:''}>`;
 case'head':return`<h2 style="color:#fff;margin:20px 6px" ${edit?`onclick="pick(${f.id})"`:''}>${esc(f.l)}</h2>`;
-case'para':b=`<p style="margin:0;font-size:16px">${esc(f.l)}</p>`;L2='';return`<div class="f ${sel==f.id?'sel':''}" ${st} ${edit?`onclick="pick(${f.id})"`:''}>${b}</div>`;
+case'para':b=`<p style="margin:0;font-size:16px">${esc(f.l)}</p>`;L2='';return`<div class="f ${sel==f.id&&edit?'sel':''}" ${st} ${edit?`onclick="pick(${f.id})"`:''}>${b}</div>`+tb(f.id,edit);
 case'long':b=`<textarea name="${n}" rows=4 placeholder="${esc(f.p||'')}" ${rq}>${esc(f.def||'')}</textarea>`;break;
 case'email':b=`<input type=email name="${n}" placeholder="${esc(f.p||'')}" value="${esc(f.def||'')}" ${rq}>`;break;
 case'phone':b=`<input type=tel name="${n}" placeholder="${esc(f.p||'')}" value="${esc(f.def||'')}" ${rq}>`;break;
@@ -80,7 +81,7 @@ case'radio':b=(f.o||[]).map(o=>`<label class=o><input type=radio name="${n}" val
 case'check':b=(f.o||[]).map(o=>`<label class=o><input type=checkbox name="${n}" value="${esc(o)}" ${f.def===o?'checked':''}>${esc(o)}</label>`).join('')+(f.other?`<label class=o><input type=checkbox name="${n}" value="__o">أخرى <input type=text data-o="${f.id}"></label>`:'');break;
 case'rating':b=`<input type=hidden name="${n}" value=""><div>${[1,2,3,4,5].map(i=>`<span class=star onclick="rate(this,${i})">★</span>`).join('')}</div>`;break;
 default:b=`<input type=text name="${n}" placeholder="${esc(f.p||'')}" value="${esc(f.def||'')}" ${rq}>`}
-return`<div class="f ${sel==f.id&&edit?'sel':''}" ${st} ${edit?`onclick="pick(${f.id})"`:''}>${L}${b}</div>`}
+return`<div class="f ${sel==f.id&&edit?'sel':''}" ${st} ${edit?`onclick="pick(${f.id})"`:''}>${L}${b}</div>`+tb(f.id,edit)}
 function rate(el,i){const w=el.parentNode;w.previousElementSibling.value=i;[...w.children].forEach((s,k)=>s.classList.toggle('on',k<i))}
 const FONTS=['Tahoma, Arial, sans-serif','Arial, sans-serif','Georgia, serif',"'Courier New', monospace",'system-ui, sans-serif'];
 const THEMES=[['#0e8aa3','#9DE430','#FFF4F4','#E3E3E3'],['#4a2fd0','#ffc91a','#ffffff','#e9e4ff'],['#f0652f','#ffee99','#ffffff','#ffe4d6'],['#6a9a3a','#f6ffe8','#ffffff','#e9f5d8'],['#5a4a42','#e9dfc9','#ffffff','#e4dccd'],['#ffffff','#1a1a6a','#0a1551','#f3f4ff']];
@@ -109,11 +110,12 @@ const m=document.getElementById('main');
 if(pv){m.innerHTML=`<div style="margin-bottom:10px"><button class="btn g" onclick="pv=false;render()">← رجوع للتحرير</button></div>`+(S.on?formHTML(false):'<div class=box>النموذج معطّل حالياً.</div>');return}
 if(cur==0){m.innerHTML=formHTML(true)+`<p style="text-align:center"><button class=btn onclick="openEl()">＋ إضافة عنصر</button></p>`}
 else if(cur==1)settings(m);else publish(m);}
-function pick(id){sel=id;render();editor(id)}
+function tb(id,edit){if(!edit||sel!=id)return'';return`<div class="tb"><button onclick="mv(${id},-1)" aria-label="أعلى">▲</button><button onclick="mv(${id},1)" aria-label="أسفل">▼</button><button onclick="editor(${id})" aria-label="إعدادات">⚙</button><button class="dl2" onclick="confirm('حذف هذا الحقل؟')&&del(${id})" aria-label="حذف">🗑</button></div>`}
+function pick(id){sel=id;render()}
 const PRE={'الأيام':['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'],'الأشهر':['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'],'نعم / لا':['نعم','لا'],'الجنس':['ذكر','أنثى'],'المحافظات العراقية':['بغداد','البصرة','نينوى','أربيل','السليمانية','دهوك','كركوك','الأنبار','النجف','كربلاء','بابل','ديالى','صلاح الدين','ذي قار','ميسان','واسط','المثنى','القادسية'],'أرقام 1-10':Array.from({length:10},(_,i)=>String(i+1))};
 let FT='g';
 function preset(id,k){if(!k)return;const f=S.fields.find(x=>x.id==id);f.o=PRE[k].slice();save();render();editor(id)}
-function closeFP(){const p=document.getElementById('fp');if(p)p.remove();sel=null;document.getElementById('ed').className='ed'}
+function closeFP(){const p=document.getElementById('fp');if(p)p.remove();document.getElementById('ed').className='ed'}
 function editor(id){const f=S.fields.find(x=>x.id==id);let p=document.getElementById('fp');if(!f){if(p)p.remove();return}
 if(!p){p=document.createElement('div');p.id='fp';p.className='sheet open';document.body.appendChild(p)}
 const T=(TYPES.find(t=>t[0]==f.t)||[])[2]||'',opt=['select','radio','check'].includes(f.t),txt=['short','phone','email','number','long','name'].includes(f.t);
