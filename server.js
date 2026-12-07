@@ -1,4 +1,4 @@
-const express = require('express'), path = require('path'), crypto = require('crypto'), fs = require('fs');
+const express = require('express'), path = require('path'), crypto = require('crypto'), fs = require('fs'), zlib = require('zlib');
 const ExcelJS = require('exceljs'), { Pool } = require('pg');
 const app = express();
 app.use(/^\/api\/f\/[^/]+\/upload$/, express.json({ limit: '18mb' }));
@@ -30,6 +30,7 @@ const DB = {
     await pg('create table if not exists form_forms(id serial primary key, slug text unique not null, title text not null default \'\', config jsonb not null default \'{}\', created timestamptz default now(), updated timestamptz default now())');
     await pg('alter table form_subs add column if not exists form_id int');
     await pg('alter table form_files add column if not exists form_id int');
+    await pg('alter table form_files add column if not exists gz boolean not null default false');
     await pg('create index if not exists form_subs_form_idx on form_subs(form_id, id)');
     await pg('create index if not exists form_files_form_idx on form_files(form_id)');
     // ترحيل الاستمارة الوحيدة القديمة (إن وُجدت) مع ردودها وملفاتها
@@ -82,8 +83,8 @@ const DB = {
       for (const r of rows) await cb(r.data); last = rows[rows.length - 1].id;
     }
   },
-  async addFile(fid, name, mime, data, thumb) { return (await pg('insert into form_files(form_id,name,mime,data,thumb) values($1,$2,$3,$4,$5) returning id', [fid, name, mime, data, thumb])).rows[0].id; },
-  async getFile(id) { return (await pg('select id,name,mime,data,thumb from form_files where id=$1', [id])).rows[0]; },
+  async addFile(fid, name, mime, data, thumb, gz) { return (await pg('insert into form_files(form_id,name,mime,data,thumb,gz) values($1,$2,$3,$4,$5,$6) returning id', [fid, name, mime, data, thumb, !!gz])).rows[0].id; },
+  async getFile(id) { return (await pg('select id,name,mime,data,thumb,gz from form_files where id=$1', [id])).rows[0]; },
   async filesMeta(fid, ids) { return (await pg('select id,name,mime from form_files where form_id=$2 and id = any($1::int[]) order by id', [ids, fid])).rows; },
   async delFiles(fid, ids) { if (ids.length) await pg('delete from form_files where form_id=$2 and id = any($1::int[])', [ids, fid]); },
 };
@@ -130,7 +131,7 @@ const MEM = {
     return { total: t.length, today, week, days: ds.map(k => c[k]) };
   },
   async each(fid, cb) { for (const x of mem.subs.filter(x => x.form_id === fid)) await cb(x.data); },
-  async addFile(fid, name, mime, data, thumb) { const id = memSeq++; memFiles.set(id, { id, form_id: fid, name, mime, data, thumb }); return id; },
+  async addFile(fid, name, mime, data, thumb, gz) { const id = memSeq++; memFiles.set(id, { id, form_id: fid, name, mime, data, thumb, gz: !!gz }); return id; },
   async getFile(id) { return memFiles.get(id); },
   async filesMeta(fid, ids) { return ids.map(i => memFiles.get(i)).filter(f => f && f.form_id === fid).map(({ id, name, mime }) => ({ id, name, mime })); },
   async delFiles(fid, ids) { for (const i of ids) { const f = memFiles.get(i); if (f && f.form_id === fid) memFiles.delete(i); } },
@@ -179,7 +180,7 @@ app.post('/api/login', limit, (q, r) => {
 app.get('/api/f/:slug', h(async (q, r) => {
   const f = await D.formBySlug(q.params.slug);
   if (!f) return r.status(404).json({ error: 'not found' });
-  const c = { ...f.config }; delete c.mail; r.json(c);
+  const c = { ...f.config }; delete c.mail; r.setHeader('Cache-Control', 'public, max-age=30'); r.json(c);
 }));
 app.post('/api/f/:slug/upload', ulimit, h(async (q, r) => {
   const f = await D.formBySlug(q.params.slug);
@@ -193,7 +194,9 @@ app.post('/api/f/:slug/upload', ulimit, h(async (q, r) => {
   let tb = null;
   if (typeof thumb === 'string' && thumb.length < 200000) { const t = Buffer.from(thumb, 'base64'); if (t[0] === 0xFF && t[1] === 0xD8) tb = t; }
   const nm = String(name || 'file').replace(/[\r\n"\\\/]/g, '_').slice(0, 120);
-  r.json({ id: await D.addFile(f.id, nm, type, buf, tb), name: nm });
+  // المستندات تُضغط بـ gzip عند التخزين (وتُفك عند التنزيل فتعود مطابقة للأصل)؛ الصور مضغوطة أصلاً فلا تُعاد
+  const gz = kind === 'img' ? null : zlib.gzipSync(buf, { level: 9 }), zip = gz && gz.length < buf.length * 0.95;
+  r.json({ id: await D.addFile(f.id, nm, type, zip ? gz : buf, tb, zip), name: nm });
 }));
 app.post('/api/f/:slug/submit', limit, h(async (q, r) => {
   const f = await D.formBySlug(q.params.slug);
@@ -244,7 +247,7 @@ app.get('/api/file/:id', auth, h(async (q, r) => {
   r.setHeader('Content-Type', th ? 'image/jpeg' : f.mime);
   r.setHeader('Cache-Control', 'private, max-age=86400');
   r.setHeader('Content-Disposition', `${inline ? 'inline' : 'attachment'}; filename*=UTF-8''${encodeURIComponent(f.name)}`);
-  r.send(th ? f.thumb : f.data);
+  r.send(th ? f.thumb : f.gz ? zlib.gunzipSync(f.data) : f.data);
 }));
 // تصدير بالدفعات (streaming) ليتحمل آلاف الردود دون استهلاك ذاكرة كبير
 app.get('/api/forms/:id/export.xlsx', auth, fid, h(async (q, r) => {

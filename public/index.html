@@ -53,6 +53,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 .toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;z-index:50;display:none}
 .dsheet{position:fixed;left:0;right:0;bottom:0;height:62vh;background:#343c4f;color:#fff;z-index:30;border-radius:18px 18px 0 0;display:flex;flex-direction:column;box-shadow:0 -6px 24px #0007}.dh{display:flex;justify-content:space-between;padding:16px 20px;font-size:20px}.dh span{cursor:pointer}.dbody{overflow:auto;padding:0 14px 90px}.dl{display:block;margin:14px 0 6px;font-weight:700}.di{width:100%;padding:12px;border:0;border-radius:6px;background:#434a61;color:#fff;font-size:16px}.dc{display:flex;gap:8px}.dc input[type=color]{width:50px;height:46px;border:0;padding:0;background:none}.sg{display:flex;background:#434a61;border-radius:6px;overflow:hidden}.sg div{flex:1;text-align:center;padding:14px 4px;cursor:pointer;font-size:14px}.sg .on{background:#0075e3}.dk{display:flex;gap:10px;align-items:center;margin:14px 0}.ds{background:#4a5070;border:1px solid #5b6290;border-radius:12px;padding:18px;margin:12px 0;display:flex;gap:12px;align-items:center;cursor:pointer}.ds b{flex:1}.th{display:flex;gap:8px;flex-wrap:wrap}.th div{width:56px;height:56px;border-radius:8px;border:4px solid;display:grid;place-items:center;cursor:pointer}.th span{width:34px;height:34px;display:grid;place-items:center;border-radius:4px;font-weight:700}
 .btn:disabled{opacity:.4;cursor:default}
+.sk{background:linear-gradient(90deg,#e6e8f4 25%,#f3f4fb 50%,#e6e8f4 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:12px}@keyframes sk{to{background-position:-200% 0}}
 .wrap.wide{max-width:1100px}
 .hd2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}.hd2 h2{margin:0;flex:1;font-size:22px}
 .srch{width:100%;padding:12px 14px;border:1px solid #c8cee8;border-radius:10px;font-size:15px;font-family:inherit;background:#fff;color:#0a1551}
@@ -138,7 +139,7 @@ let OS='btn';
 function sd(k,v,r){S.d[k]=v;save();const sc=scrollY;render();scrollTo(0,sc);if(r)rd()}
 function rd(){const s=document.getElementById('des');if(!s)return;const t=s.querySelector('.dbody')?s.querySelector('.dbody').scrollTop:0;openDes();document.querySelector('#des .dbody').scrollTop=t}
 function theme(i){const t=THEMES[i],n=parseInt(t[1].slice(1),16),L=(n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11;Object.assign(S.d,{bg:t[0],pageImg:1,btnBg:t[1],btnTx:L>150?'#222222':'#ffffff',lblColor:t[2],formColor:t[3]});save();render();rd()}
-function logoUp(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);sd('logo',c.toDataURL('image/jpeg',.85),1)};im.src=r.result};r.readAsDataURL(f)}
+function logoUp(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);sd('logo',dataUrl(c,.8),1)};im.src=r.result};r.readAsDataURL(f)}
 function ctl(t,l,k,a,b){const v=S.d[k];
 if(t=='n')return`<label class=dl>${l}</label><input class=di type=number value="${v}" onchange="sd('${k}',+this.value)">`;
 if(t=='c')return`<label class=dl>${l}</label><div class=dc><input type=color value="${v}" onchange="sd('${k}',this.value,1)"><input class=di value="${v}" onchange="sd('${k}',this.value,1)"></div>`;
@@ -169,7 +170,9 @@ let FUP={},UPN=0;
 const EXT={pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',ppt:'application/vnd.ms-powerpoint',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',heic:'image/heic',heif:'image/heif'};
 const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
 function loadImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
-function toJpeg(im,max,q){const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return new Promise(ok=>c.toBlob(ok,'image/jpeg',q))}
+function toJpeg(im,max,q,mt){const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return new Promise(ok=>c.toBlob(ok,mt||'image/jpeg',q))}
+async function toSmall(im,max,q){const w=await toJpeg(im,max,q,'image/webp');return w&&w.type=='image/webp'?w:toJpeg(im,max,q)}
+const dataUrl=(c,q)=>{const u=c.toDataURL('image/webp',q);return u.startsWith('data:image/webp')?u:c.toDataURL('image/jpeg',q)};
 function drawFL(fid){const box=document.getElementById('fl'+fid),hv=document.getElementById('fv'+fid);if(!box||!hv)return;const a=FUP[fid]||[];
 box.innerHTML=a.map((x,i)=>`<div class=fi>${x.th?`<img src="${x.th}">`:`<div class=ic>${x.up?'⏳':'📄'}</div>`}<span class=x onclick="rmFile(${fid},${i})">×</span><div>${x.up?'جارٍ الرفع...':esc(x.n.slice(0,16))}</div></div>`).join('');
 const ok=a.filter(x=>x.id).map(x=>({id:x.id,n:x.n.slice(0,60)}));hv.value=ok.length?JSON.stringify(ok):''}
@@ -179,10 +182,10 @@ for(const file of list){if(arr.length>=8){toast('الحد الأقصى 8 ملف�
 const ext=(file.name.split('.').pop()||'').toLowerCase();let type=file.type||EXT[ext]||'';if(!type.startsWith('image/')&&EXT[ext])type=EXT[ext];
 const fdef=S.fields.find(x=>x.id==fid)||{};if(!Object.values(EXT).includes(type)||(fdef.img&&!type.startsWith('image/'))){toast((fdef.img?'يُسمح بالصور فقط: ':'نوع الملف غير مدعوم: ')+file.name);continue}
 const tmp={n:file.name,up:1};arr.push(tmp);UPN++;drawFL(fid);
-try{let blob=file,th='';
-if(type.startsWith('image/')&&type!='image/gif'){try{const im=await loadImg(file);if(file.size>4*1024*1024||Math.max(im.width,im.height)>4000){blob=await toJpeg(im,4000,.92);type='image/jpeg'}const tb=await toJpeg(im,260,.75);th=await b64(tb);tmp.th='data:image/jpeg;base64,'+th}catch(e){}}
+try{let blob=file,th='',nm=file.name;
+if(type.startsWith('image/')&&type!='image/gif'){try{const im=await loadImg(file);const sm=await toSmall(im,1600,.78);if(sm&&sm.size<file.size){blob=sm;type=sm.type;nm=file.name.replace(/\.[^.]+$/,'')+(type=='image/webp'?'.webp':'.jpg')}const tb=await toJpeg(im,260,.75);th=await b64(tb);tmp.th='data:image/jpeg;base64,'+th}catch(e){}}
 if(blob.size>12*1024*1024)throw new Error('size');
-const r=await fetch('/api/f/'+SLUG+'/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:file.name,type,data:await b64(blob),thumb:th})});
+const r=await fetch('/api/f/'+SLUG+'/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,type,data:await b64(blob),thumb:th})});
 if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'err');
 const j=await r.json();tmp.id=j.id;delete tmp.up}catch(e){arr.splice(arr.indexOf(tmp),1);toast('تعذّر رفع '+file.name+(e.message=='size'?' (أكبر من 12MB)':''))}
 UPN--;drawFL(fid)}}
@@ -196,7 +199,8 @@ function lbGo(d){LBI=(LBI+d+LBL.length)%LBL.length;lbDraw()}
 function lbDraw(){const x=LBL[LBI];let e=document.getElementById('lb');if(!e){e=document.createElement('div');e.id='lb';document.body.appendChild(e)}
 const u='/api/file/'+(+x.id),img=isImg(x),pdf=x.t=='application/pdf'||/\.pdf$/i.test(x.n||'');
 e.innerHTML=`<div class=bar2><button onclick="lbClose()">✕</button><span style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.n)} (${LBI+1}/${LBL.length})</span>${LBL.length>1?`<button onclick="lbGo(-1)">›</button><button onclick="lbGo(1)">‹</button>`:''}<a href="${u}?dl=1">⬇ تحميل</a></div><div class=st>${img?`<img src="${u}" onclick="this.classList.toggle('full')">`:pdf?`<iframe src="${u}"></iframe>`:`<div style="color:#fff;text-align:center"><div style="font-size:70px">📄</div><p>لا يمكن معاينة هذا النوع هنا، حمّله لفتحه.</p></div>`}</div>`}
-const J=(u,m,b)=>fetch(u,{method:m||'GET',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined});
+const J=(u,m,b)=>fetch(u,{method:m||'GET',headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}).catch(()=>({ok:false,status:0,json:async()=>({})}));
+const errBox=fn=>`<div class=box style="text-align:center;padding:30px">تعذّر التحميل<p><button class=btn onclick="${fn}">إعادة المحاولة</button></p></div>`,SK=(n,h)=>`<div class=fgrid>${`<div class=sk style="height:${h}px"></div>`.repeat(n)}</div>`;
 const NF=n=>Number(n||0).toLocaleString('en-US'),FULL={dateStyle:'full',timeStyle:'short'};
 const DT=(t,o)=>new Date(t).toLocaleString('ar-u-nu-latn',o),RTF=new Intl.RelativeTimeFormat('ar-u-nu-latn',{numeric:'auto'});
 function ago(t){const s=(Date.now()-t)/1000;if(s<60)return'الآن';if(s<3600)return RTF.format(-Math.floor(s/60),'minute');if(s<86400)return RTF.format(-Math.floor(s/3600),'hour');if(s<604800)return RTF.format(-Math.floor(s/86400),'day');return DT(t,{dateStyle:'medium'})}
@@ -208,11 +212,11 @@ function showList(){cleanUI();VIEW='list';FID=0;SLUG='';cur=0;render()}
 function route(){const m=location.hash.match(/^#\/form\/(\d+)/);m?openForm(+m[1]):leave().then(showList)}
 async function openForm(id){await leave();const r=await J('/api/forms/'+id);if(!r.ok){toast('الاستمارة غير موجودة');location.hash='';return}
 const j=await r.json();cleanUI();FID=j.id;SLUG=j.slug;window.INIT=j.config;load();S.subs=[];VIEW='form';cur=0;sub=null;pv=false;sel=null;RQ='';RP=1;render()}
-function formsView(m){m.innerHTML=`<div class=hd2><h2>استمارتي</h2><button class=btn onclick="newForm()">＋ استمارة جديدة</button></div><div id=fs></div><input class=srch placeholder="🔍 ابحث باسم الاستمارة..." value="${esc(FL.q)}" oninput="fSearch(this.value)" style="margin-bottom:14px"><div id=fl></div><div id=fpg></div>`;loadForms()}
+function formsView(m){m.innerHTML=`<div class=hd2><h2>استمارتي</h2><button class=btn onclick="newForm()">＋ استمارة جديدة</button></div><div id=fs></div><input class=srch placeholder="🔍 ابحث باسم الاستمارة..." value="${esc(FL.q)}" oninput="fSearch(this.value)" style="margin-bottom:14px"><div id=fl>${SK(6,140)}</div><div id=fpg></div>`;loadForms()}
 function fSearch(v){clearTimeout(ft);ft=setTimeout(()=>{FL.q=v;FL.p=1;loadForms()},300)}
 function goF(p){FL.p=p;loadForms();scrollTo(0,0)}
-async function loadForms(){const n=++FQ,r=await J(`/api/forms?page=${FL.p}&limit=24&q=${encodeURIComponent(FL.q)}`);if(n!=FQ||VIEW!='list')return;if(!r.ok)return;
-const j=await r.json(),el=document.getElementById('fl');if(!el)return;if(FL.p>j.pages){FL.p=j.pages;return loadForms()}
+async function loadForms(){const n=++FQ,r=await J(`/api/forms?page=${FL.p}&limit=24&q=${encodeURIComponent(FL.q)}`);if(n!=FQ||VIEW!='list')return;const el=document.getElementById('fl');if(!el)return;if(!r.ok){el.innerHTML=errBox('loadForms()');return}
+const j=await r.json();if(FL.p>j.pages){FL.p=j.pages;return loadForms()}
 document.getElementById('fs').innerHTML=`<p style="margin:0 0 12px;color:#556">${NF(j.total)} استمارة${FL.q?' مطابقة':''} · ${NF(j.subsTotal)} رد إجمالاً</p>`;
 el.innerHTML=j.items.length?`<div class=fgrid>${j.items.map(f=>`<div class="fc ${f.on===false?'off':''}" onclick="location.hash='#/form/${f.id}'"><div style="display:flex;gap:8px;justify-content:space-between;align-items:flex-start"><h3>${esc(f.title||'بدون عنوان')}</h3><span class="chip ${f.on===false?'off':''}">${f.on===false?'معطّلة':'نشطة'}</span></div><div class=meta><span>📋 ${NF(f.subs)} رد</span><span>${DT(f.created,{dateStyle:'medium'})}</span></div><div class=acts onclick="event.stopPropagation()"><button class=btn onclick="copyLink('${f.slug}')">🔗 الرابط</button><button class="btn g" onclick="dupForm(${f.id})">نسخ</button><button class="btn r" onclick="delForm(${f.id},${f.subs})">حذف</button></div></div>`).join('')}</div>`:`<div class=box style="text-align:center;padding:40px;color:#556">${FL.q?'لا توجد استمارات مطابقة':'لا توجد استمارات بعد. أنشئ أول استمارة من الزر أعلاه.'}</div>`;
 document.getElementById('fpg').innerHTML=pager(FL.p,j.pages,'goF')}
@@ -224,13 +228,13 @@ function copyLink(s){navigator.clipboard&&navigator.clipboard.writeText(location
 let RQ='',RV='c',RP=1,R={items:[],total:0,pages:1},rq=0,rt,DI=0;
 const keysOf=()=>S.fields.filter(f=>!['head','para','divider'].includes(f.t)),tmOf=s=>s.data._ts||Date.parse(s.created);
 const pri=()=>{const k=keysOf();return k.find(f=>f.t=='name')||k.find(f=>f.t=='short')||k[0]};
-function responsesView(m){m.innerHTML=`<div id=rs class=stg></div><div class=box style="margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class=srch style="flex:1;min-width:180px" placeholder="🔍 ابحث في الردود..." value="${esc(RQ)}" oninput="rSearch(this.value)"><div class=sg style="min-width:170px"><div class="${RV=='c'?'on':''}" onclick="rView('c')">بطاقات</div><div class="${RV=='t'?'on':''}" onclick="rView('t')">جدول</div></div><button class=btn onclick="loadR();loadStats()">↻</button><button class=btn onclick="csv()">⬇ Excel</button></div><div id=rl></div><div id=rpg></div>`;loadStats();loadR()}
+function responsesView(m){m.innerHTML=`<div id=rs class=stg>${'<div class=sk style="height:78px"></div>'.repeat(4)}</div><div class=box style="margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class=srch style="flex:1;min-width:180px" placeholder="🔍 ابحث في الردود..." value="${esc(RQ)}" oninput="rSearch(this.value)"><div class=sg style="min-width:170px"><div class="${RV=='c'?'on':''}" onclick="rView('c')">بطاقات</div><div class="${RV=='t'?'on':''}" onclick="rView('t')">جدول</div></div><button class=btn onclick="loadR();loadStats()">↻</button><button class=btn onclick="csv()">⬇ Excel</button></div><div id=rl>${SK(6,120)}</div><div id=rpg></div>`;loadStats();loadR()}
 function rSearch(v){clearTimeout(rt);rt=setTimeout(()=>{RQ=v;RP=1;loadR()},300)}
 function rView(v){RV=v;responsesView(document.getElementById('main'))}
 function goR(p){RP=p;loadR();scrollTo(0,0)}
 async function loadStats(){const r=await J(`/api/forms/${FID}/stats`);if(!r.ok)return;const s=await r.json(),el=document.getElementById('rs');if(!el)return;const mx=Math.max(1,...s.days);
 el.innerHTML=`<div class=stt><b>${NF(s.total)}</b><span>إجمالي الردود</span></div><div class=stt><b>${NF(s.today)}</b><span>اليوم</span></div><div class=stt><b>${NF(s.week)}</b><span>آخر 7 أيام</span></div><div class=stt><span>آخر 14 يوماً</span><div class=spk>${s.days.map(c=>`<i style="height:${Math.max(4,c/mx*100)}%" title="${c}"></i>`).join('')}</div></div>`}
-async function loadR(){const n=++rq,r=await J(`/api/forms/${FID}/subs?page=${RP}&limit=25&q=${encodeURIComponent(RQ)}`);if(n!=rq||!r.ok)return;R=await r.json();if(RP>R.pages){RP=R.pages;return loadR()}drawR()}
+async function loadR(){const n=++rq,r=await J(`/api/forms/${FID}/subs?page=${RP}&limit=25&q=${encodeURIComponent(RQ)}`);if(n!=rq)return;if(!r.ok){const e=document.getElementById('rl');if(e)e.innerHTML=errBox('loadR()');return}R=await r.json();if(RP>R.pages){RP=R.pages;return loadR()}drawR()}
 function tcell(f,v){return f.t=='file'?cell(f,v):esc(v)}
 function drawR(){const el=document.getElementById('rl');if(!el)return;const keys=keysOf(),P=pri(),ph=keys.find(f=>f.t=='phone'),em=keys.find(f=>f.t=='email');
 if(!R.items.length){el.innerHTML=`<div class=box style="text-align:center;color:#667;padding:36px">${RQ?'لا توجد ردود مطابقة للبحث':'لا توجد ردود بعد'}</div>`;document.getElementById('rpg').innerHTML='';return}
@@ -312,8 +316,8 @@ f.onpointerup=()=>{d=null}}
 function cropFit(c){const im=document.getElementById('cri'),f=document.getElementById('crf');if(!im||!f||!CR)return;const dw=im.clientWidth,dh=im.clientHeight,w=Math.min(dw,dh*4)*CR.z,h=w/4;
 if(c){CR.z=1;CR.x=(dw-w)/2;CR.y=(dh-h)/2}CR.x=Math.max(0,Math.min(dw-w,CR.x));CR.y=Math.max(0,Math.min(dh-h,CR.y));
 Object.assign(f.style,{width:w+'px',height:h+'px',left:CR.x+'px',top:CR.y+'px'});CR.w=w;CR.dw=dw}
-function cropSave(){const im=CR.im,k=im.naturalWidth/CR.dw,ow=Math.min(1600,Math.round(CR.w*k)),oh=Math.round(ow/4),c=document.createElement('canvas');c.width=ow;c.height=oh;
-c.getContext('2d').drawImage(im,CR.x*k,CR.y*k,CR.w*k,CR.w/4*k,0,0,ow,oh);const u=c.toDataURL('image/jpeg',.85);cropClose();sd('cover',u,1)}
+function cropSave(){const im=CR.im,k=im.naturalWidth/CR.dw,ow=Math.min(1280,Math.round(CR.w*k)),oh=Math.round(ow/4),c=document.createElement('canvas');c.width=ow;c.height=oh;
+c.getContext('2d').drawImage(im,CR.x*k,CR.y*k,CR.w*k,CR.w/4*k,0,0,ow,oh);const u=dataUrl(c,.72);cropClose();sd('cover',u,1)}
 function cropClose(){const e=document.getElementById('cr');if(e)e.remove();if(CR){URL.revokeObjectURL(CR.u);CR=null}}
 function closeSheet(){document.getElementById('sheet').className='sheet'}
 function preview(){FUP={};UPN=0;pv=true;sel=null;document.getElementById('ed').className='ed';document.getElementById('bar').style.display='none';render();scrollTo(0,0)}
@@ -343,6 +347,7 @@ else document.getElementById('main').innerHTML=`<div class=box style="text-align
 async function saveNow(){if(!ADMIN)return;clearTimeout(st);const bs=[...document.querySelectorAll('.psave')];bs.forEach(x=>{x.disabled=true;x.textContent='جارٍ الحفظ...'});try{const r=await fetch('/api/forms/'+FID,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},S,{subs:[]}))});if(r.ok){toast('✅ تم الحفظ بنجاح');document.getElementById('sv').textContent='تم الحفظ في '+new Date().toLocaleTimeString('ar')}else if(r.status==401){toast('انتهت الجلسة، سجّل الدخول مجدداً');setTimeout(()=>location.reload(),1500)}else toast('❌ فشل الحفظ')}catch(e){toast('❌ تعذّر الاتصال بالخادم')}bs.forEach(x=>{x.disabled=false;x.textContent='💾 حفظ'})}
 async function boot(){ADMIN=location.pathname.startsWith('/admin');if(!ADMIN)document.body.classList.add('pub');
 if(ADMIN){const m=await fetch('/api/me');if(!m.ok){loginUI();return}window.onhashchange=route;route();return}
+document.getElementById('main').innerHTML='<div class=sk style="height:130px;margin:10px 0"></div><div class=sk style="height:320px"></div>';
 const mt=location.pathname.match(/^\/f\/([^/]+)/);SLUG=mt?mt[1]:'';
 try{const r=await fetch('/api/f/'+SLUG);if(r.ok){const c=await r.json();if(c&&c.fields)window.INIT=c}}catch(e){}
 if(!window.INIT){document.getElementById('main').innerHTML='<div class=box style="margin-top:40px;text-align:center;padding:40px">الاستمارة غير متاحة أو الرابط غير صحيح.</div>';return}
