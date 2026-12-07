@@ -90,7 +90,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 .crs{position:relative;display:block;width:fit-content;max-width:100%;margin:auto;overflow:hidden;line-height:0;user-select:none}.crs img{max-width:100%;max-height:52vh;display:block}
 #crf{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.55);cursor:move;touch-action:none}
 .crn{font-size:13px;color:#556;text-align:center}.cra{display:flex;gap:10px;margin-top:10px}
-.cvr{display:block;width:100%;aspect-ratio:4/1;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.cvr{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;border-radius:12px;margin-bottom:12px}
 .pub .top,.pub .tabs,.pub .bar{display:none!important}.pub .btn.g{display:none}
 </style></head><body>
 <div class="top"><button class="btn g" id="back" style="display:none" onclick="location.hash=''">→ الاستمارات</button><span style="font-size:30px">🟧</span><b id="ttl"><span id="tt"></span><small id="sv"></small></b><span style="font-size:22px;cursor:pointer" onclick="toggleTheme()">◐</span></div>
@@ -303,8 +303,8 @@ const SEC=[
 ['btn','▬','زر',`<label class=dl>نص الزر</label><input class=di value="${esc(S.btnT)}" oninput="S.btnT=this.value;save();render()">`+C('c','الخلفية','btnBg')+C('c','لون النص','btnTx')+C('c','لون الحدود','btnBorder')+C('n','عرض الحدود','btnBW')+C('n','العرض','btnW')+C('n','الارتفاع','btnH')+C('s','نصف قطر الزوايا','btnR',rad)+C('s','المحاذاة','btnAlign',seg3)]];
 s.innerHTML=`<div class=dh><span onclick="document.getElementById('des').remove()">✕</span><b>التصميم</b></div><div class=dbody><label class=dl>الثيمات</label><div class=th>${THEMES.map((t,i)=>`<div onclick="theme(${i})" style="background:${t[0]};border-color:${t[1]}"><span style="background:${t[3]};color:${t[2]=='#ffffff'?'#222':t[2]}">A</span></div>`).join('')}</div>`+C('c','لون الصفحة','pageColor')+C('k','استخدام صورة الصفحة (خلفية متدرجة)','pageImg')+C('c','لون الخلفية المتدرجة','bg')+C('c','لون النموذج','formColor')+SEC.map(x=>`<div class=ds onclick="OS=OS=='${x[0]}'?'':'${x[0]}';rd()"><b>${x[2]}</b><i style="font-style:normal">${x[1]}</i><span>${OS==x[0]?'⌃':'⌄'}</span></div>${OS==x[0]?`<div class=db>${x[3]}</div>`:''}`).join('')+`<button class=btn style="width:100%;margin:14px 0" onclick="toast('تم الحفظ')">حفظ كثيم</button></div>`}
 function openDesOld(){const s=document.getElementById('sheet');s.innerHTML=`<h3><span onclick="closeSheet()" style="cursor:pointer">✕</span><span>المصمم</span></h3><div style="padding:16px;line-height:2.6">لون الخلفية<br><input type=color value="${S.bg}" oninput="S.bg=this.value;save();render()" style="width:100%;height:44px"><br>لون زر الإرسال<br><input type=color value="${S.btn}" oninput="S.btn=this.value;save();render()" style="width:100%;height:44px"><br>نص الزر<br><input type=text value="${esc(S.btnT)}" oninput="S.btnT=this.value;save();render()" style="width:100%;padding:10px;border-radius:6px;border:0"></div>`;s.className='sheet open'}
-/* ===== قص صورة الغلاف (نسبة 4:1) ===== */
-let CR=null;
+/* ===== قص صورة الغلاف (نسبة عرض:ارتفاع = CRA:1) ===== */
+let CR=null;const CRA=3;
 function coverPick(inp){const f=inp.files[0];inp.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{CR={im,u,z:1,x:0,y:0,w:0,dw:1};cropOpen()};im.onerror=()=>{URL.revokeObjectURL(u);toast('تعذّر قراءة الصورة')};im.src=u}
 function cropOpen(){let e=document.getElementById('cr');if(e)e.remove();e=document.createElement('div');e.id='cr';
 e.innerHTML=`<div class=crb><div class=crh><b>صورة الغلاف</b><span onclick="cropClose()">✕</span></div><div class=crs><img id=cri src="${CR.u}" draggable=false><div id=crf></div></div><p class=crn>اسحب الإطار لاختيار الجزء الظاهر، وغيّر حجمه بالشريط</p><input type=range id=crz min=30 max=100 value=100 style="width:100%" oninput="CR.z=this.value/100;cropFit()"><div class=cra><button class=btn onclick="cropSave()">حفظ</button><button class="btn g" onclick="cropClose()">إلغاء</button></div></div>`;
@@ -313,11 +313,11 @@ im.onload=()=>cropFit(1);if(im.complete&&im.naturalWidth)cropFit(1);
 f.onpointerdown=ev=>{d={x:ev.clientX-CR.x,y:ev.clientY-CR.y};f.setPointerCapture(ev.pointerId)};
 f.onpointermove=ev=>{if(!d)return;CR.x=ev.clientX-d.x;CR.y=ev.clientY-d.y;cropFit()};
 f.onpointerup=()=>{d=null}}
-function cropFit(c){const im=document.getElementById('cri'),f=document.getElementById('crf');if(!im||!f||!CR)return;const dw=im.clientWidth,dh=im.clientHeight,w=Math.min(dw,dh*4)*CR.z,h=w/4;
+function cropFit(c){const im=document.getElementById('cri'),f=document.getElementById('crf');if(!im||!f||!CR)return;const dw=im.clientWidth,dh=im.clientHeight,w=Math.min(dw,dh*CRA)*CR.z,h=w/CRA;
 if(c){CR.z=1;CR.x=(dw-w)/2;CR.y=(dh-h)/2}CR.x=Math.max(0,Math.min(dw-w,CR.x));CR.y=Math.max(0,Math.min(dh-h,CR.y));
 Object.assign(f.style,{width:w+'px',height:h+'px',left:CR.x+'px',top:CR.y+'px'});CR.w=w;CR.dw=dw}
-function cropSave(){const im=CR.im,k=im.naturalWidth/CR.dw,ow=Math.min(1280,Math.round(CR.w*k)),oh=Math.round(ow/4),c=document.createElement('canvas');c.width=ow;c.height=oh;
-c.getContext('2d').drawImage(im,CR.x*k,CR.y*k,CR.w*k,CR.w/4*k,0,0,ow,oh);const u=dataUrl(c,.72);cropClose();sd('cover',u,1)}
+function cropSave(){const im=CR.im,k=im.naturalWidth/CR.dw,ow=Math.min(1280,Math.round(CR.w*k)),oh=Math.round(ow/CRA),c=document.createElement('canvas');c.width=ow;c.height=oh;
+c.getContext('2d').drawImage(im,CR.x*k,CR.y*k,CR.w*k,CR.w/CRA*k,0,0,ow,oh);const u=dataUrl(c,.72);cropClose();sd('cover',u,1)}
 function cropClose(){const e=document.getElementById('cr');if(e)e.remove();if(CR){URL.revokeObjectURL(CR.u);CR=null}}
 function closeSheet(){document.getElementById('sheet').className='sheet'}
 function preview(){FUP={};UPN=0;pv=true;sel=null;document.getElementById('ed').className='ed';document.getElementById('bar').style.display='none';render();scrollTo(0,0)}
