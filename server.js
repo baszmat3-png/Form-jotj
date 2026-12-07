@@ -12,7 +12,7 @@ const TZ = process.env.APP_TZ || 'Asia/Baghdad';
 const useDb = !!process.env.DATABASE_URL;
 const pool = useDb ? new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.PGSSL === 'off' ? false : { rejectUnauthorized: false } }) : null;
 
-const newSlug = () => Array.from(crypto.randomBytes(8), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+const newSlug = () => String(crypto.randomInt(10000000, 100000000)); // رقم من 8 خانات: الرابط /12345678
 const dayKey = t => new Date(t).toLocaleDateString('en-CA', { timeZone: TZ });
 const days14 = () => Array.from({ length: 14 }, (_, i) => dayKey(Date.now() - (13 - i) * 864e5));
 const escLike = s => '%' + s.replace(/[\\%_]/g, '\\$&') + '%';
@@ -228,7 +228,7 @@ app.get('/api/forms/:id', auth, fid, h(async (q, r) => { const f = await D.getFo
 app.put('/api/forms/:id', auth, fid, h(async (q, r) => (await D.saveForm(q.fid, cleanCfg(q.body))) ? r.json({ ok: true }) : r.sendStatus(404)));
 app.put('/api/forms/:id/slug', auth, fid, h(async (q, r) => {
   const sl = String((q.body || {}).slug || '').trim().toLowerCase();
-  if (!/^[a-z0-9][a-z0-9-]{2,39}$/.test(sl)) return r.status(400).json({ error: 'slug' });
+  if (!/^\d{8}$/.test(sl)) return r.status(400).json({ error: 'slug' });
   const x = await D.setSlug(q.fid, sl);
   x === 1 ? r.json({ ok: true, slug: sl }) : x === -1 ? r.status(409).json({ error: 'taken' }) : r.sendStatus(404);
 }));
@@ -278,8 +278,9 @@ app.get('/api/forms/:id/export.xlsx', auth, fid, h(async (q, r) => {
 
 // ---------- الصفحات ----------
 const page = (q, r) => r.sendFile(path.join(__dirname, 'public', 'index.html'));
-app.get('/', h(async (q, r) => { const s = await D.firstSlug(); s ? r.redirect('/f/' + s) : page(q, r); }));
-app.get(['/admin', '/f/:slug'], page);
+app.get('/', h(async (q, r) => { const s = await D.firstSlug(); s ? r.redirect(/^\d{8}$/.test(s) ? '/' + s : '/f/' + s) : page(q, r); }));
+app.get(['/admin', '/f/:slug'], page); // الروابط القديمة بحروف تبقى تعمل
+app.get(/^\/\d{8}$/, page);
 app.use(express.static(path.join(__dirname, 'public')));
 app.use((e, q, r, n) => { console.error(e); r.status(500).json({ error: 'server' }); });
 
