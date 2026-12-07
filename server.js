@@ -1,5 +1,6 @@
 const express = require('express'), path = require('path'), crypto = require('crypto'), fs = require('fs'), zlib = require('zlib');
 const ExcelJS = require('exceljs'), { Pool } = require('pg');
+const notify = require('./notify');
 const app = express();
 app.use(/^\/api\/f\/[^/]+\/upload$/, express.json({ limit: '18mb' }));
 app.use(express.json({ limit: '6mb' }));
@@ -146,7 +147,7 @@ const cookie = req => Object.fromEntries((req.headers.cookie || '').split(';').m
 const isAdmin = req => { const t = cookie(req).adm || ''; return t.length === TOKEN.length && crypto.timingSafeEqual(Buffer.from(t), Buffer.from(TOKEN)); };
 const auth = (req, res, next) => isAdmin(req) ? next() : res.status(401).json({ error: 'unauthorized' });
 const fid = (q, r, next) => { q.fid = parseInt(q.params.id, 10); Number.isInteger(q.fid) ? next() : r.sendStatus(404); };
-const cleanCfg = b => { const c = b && typeof b === 'object' && !Array.isArray(b) ? b : {}; delete c.subs; c.title = String(c.title || '').slice(0, 200); return c; };
+const cleanCfg = b => { const c = b && typeof b === 'object' && !Array.isArray(b) ? b : {}; delete c.subs; c.title = String(c.title || '').slice(0, 200); if (c.notify) c.notify = notify.clean(c.notify); return c; };
 const paging = q => { const lim = Math.min(100, Math.max(1, parseInt(q.query.limit, 10) || 25)), page = Math.max(1, parseInt(q.query.page, 10) || 1); return { lim, page, off: (page - 1) * lim, s: String(q.query.q || '').trim().slice(0, 100) }; };
 
 const hits = new Map();
@@ -182,7 +183,7 @@ app.post('/api/login', limit, (q, r) => {
 app.get('/api/f/:slug', h(async (q, r) => {
   const f = await D.formBySlug(q.params.slug);
   if (!f) return r.status(404).json({ error: 'not found' });
-  const c = { ...f.config }; delete c.mail; r.setHeader('Cache-Control', 'public, max-age=30'); r.json(c);
+  const c = { ...f.config }; delete c.mail; delete c.notify; r.setHeader('Cache-Control', 'public, max-age=30'); r.json(c);
 }));
 app.post('/api/f/:slug/upload', ulimit, h(async (q, r) => {
   const f = await D.formBySlug(q.params.slug);
@@ -215,7 +216,7 @@ app.post('/api/f/:slug/submit', limit, h(async (q, r) => {
     clean['f' + x.id] = metas.length ? JSON.stringify(metas.map(m => ({ id: m.id, n: String(m.name).slice(0, 60), t: m.mime }))) : '';
   }
   for (const x of (form.fields || []).filter(x => x.uniq)) { const v = clean['f' + x.id]; if (v && await D.has(f.id, 'f' + x.id, v)) return r.status(409).json({ error: 'dup', label: x.l }); }
-  await D.addSub(f.id, clean); r.json({ ok: true });
+  await D.addSub(f.id, clean); r.json({ ok: true }); notify(form, clean);
 }));
 
 // ---------- المدير: إدارة الاستمارات ----------
@@ -231,6 +232,12 @@ app.put('/api/forms/:id/slug', auth, fid, h(async (q, r) => {
   if (!/^\d{2,10}$/.test(sl)) return r.status(400).json({ error: 'slug' });
   const x = await D.setSlug(q.fid, sl);
   x === 1 ? r.json({ ok: true, slug: sl }) : x === -1 ? r.status(409).json({ error: 'taken' }) : r.sendStatus(404);
+}));
+app.post('/api/forms/:id/notify/test', auth, fid, h(async (q, r) => {
+  const f = await D.getForm(q.fid);
+  if (!f) return r.sendStatus(404);
+  const cfg = (q.body && q.body.cfg) || f.config.notify || {};
+  r.json(await notify.sendAll(cfg, '✅ اختبار الإشعارات: «' + (f.config.title || 'الاستمارة') + '» — الربط يعمل', { mail: f.config.mail, title: f.config.title, data: {} }));
 }));
 app.delete('/api/forms/:id', auth, fid, h(async (q, r) => { await D.delForm(q.fid); r.json({ ok: true }); }));
 app.get('/api/forms/:id/stats', auth, fid, h(async (q, r) => r.json(await D.stats(q.fid))));
