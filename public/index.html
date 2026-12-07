@@ -91,6 +91,47 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 #crf{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.55);cursor:move;touch-action:none}
 .crn{font-size:13px;color:#556;text-align:center}.cra{display:flex;gap:10px;margin-top:10px}
 .cvr{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;border-radius:12px;margin-bottom:12px}
+
+/* ===== تصميم عصري ===== */
+:root{--bg:#f4f6fb;--tx:#101828;--or:#ff6a13;--pr:#2563eb;--bd:#e4e7ee;--sh:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0f1a;--tx:#eef1f8;--bd:#222a3d}}
+body{font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;-webkit-font-smoothing:antialiased}
+.top{background:rgba(255,255,255,.85);backdrop-filter:saturate(1.6) blur(10px);position:sticky;top:0;z-index:30;border-bottom:1px solid var(--bd);padding:12px 16px}
+.top b{font-size:16px;font-weight:700}
+.tabs{background:#fff;border-bottom:1px solid var(--bd);top:57px;gap:4px;padding:6px 10px}
+.tabs div{color:#667085;padding:10px 0;border-radius:10px;font-size:14px;transition:.15s}
+.tabs div:hover{background:#f2f4f7}
+.tabs .on{background:linear-gradient(135deg,#ff8a1f,#ff5a00);color:#fff;box-shadow:0 4px 12px rgba(255,90,0,.3)}
+.wrap{padding:18px 14px}
+.btn{background:var(--pr);border-radius:10px;padding:10px 18px;font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.12);transition:.15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn:active{transform:none}
+.btn.g{background:#eef0f5;color:#344054;box-shadow:none}.btn.r{background:#e5484d}
+.box{border-radius:16px;box-shadow:var(--sh);border:1px solid var(--bd);padding:20px}
+.box input[type=text],.box input[type=url],.box textarea,.box select,.srch,.ed input[type=text],.ed textarea{border:1px solid #d0d5dd;border-radius:10px;transition:.15s;outline:0}
+.box input:focus,.box textarea:focus,.box select:focus,.srch:focus,.mdl input:focus{border-color:var(--pr);box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.hd2 h2{font-size:26px;font-weight:800}
+.fgrid{gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.fc{border-radius:18px;border:1px solid var(--bd);border-top:4px solid var(--or);box-shadow:var(--sh);padding:18px;transition:.2s}
+.fc:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(16,24,40,.14)}
+.fc h3{font-weight:700}.chip{font-weight:600}
+.stt{border-radius:16px;border:1px solid var(--bd);box-shadow:var(--sh)}.stt b{font-size:30px;font-weight:800}
+.rcd{border-radius:16px;border:1px solid var(--bd);box-shadow:var(--sh);transition:.2s}.rcd:hover{transform:translateY(-2px)}
+.tw{border-radius:16px;border:1px solid var(--bd)}.tw th{background:#1d2939}
+.bar{border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(16,24,40,.12);background:rgba(255,255,255,.95);backdrop-filter:blur(10px)}
+.nav div{padding:4px 0;border-radius:12px;color:#344054;font-weight:600}.nav div:active{background:#eef0f5}
+.pill{border-radius:30px;border-color:var(--bd)}
+.toast{background:#101828;border-radius:14px;padding:12px 22px;box-shadow:0 10px 30px rgba(0,0,0,.3);top:76px}
+.f{border-radius:20px}
+/* نوافذ حوار مخصصة */
+#mdl{position:fixed;inset:0;background:rgba(16,24,40,.55);backdrop-filter:blur(4px);z-index:200000;display:flex;align-items:center;justify-content:center;padding:16px;animation:fi .15s}
+.mdl{background:#fff;color:#101828;border-radius:22px;width:100%;max-width:420px;padding:26px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:pp .2s}
+.mdl .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:#fff1e6;margin-bottom:14px}
+.mdl.dng .ic{background:#fee4e2}.mdl h3{margin:0 0 6px;font-size:20px;font-weight:800}.mdl p{margin:0 0 16px;color:#667085;font-size:15px}
+.mdl input{width:100%;padding:14px;border:1.5px solid #d0d5dd;border-radius:12px;font-size:16px;font-family:inherit;outline:0;margin-bottom:18px;color:#101828;background:#fff}
+.mdl .acts{display:flex;gap:10px}.mdl .acts .btn{flex:1;padding:13px;font-size:16px}
+.pub .mdl .btn.g{display:block}
+@keyframes fi{from{opacity:0}}@keyframes pp{from{opacity:0;transform:translateY(14px) scale(.96)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top,:root:not([data-theme=light]) .tabs{background:#121828;color:#eef1f8}:root:not([data-theme=light]) .top b{color:#eef1f8}:root:not([data-theme=light]) .fc,:root:not([data-theme=light]) .stt,:root:not([data-theme=light]) .rcd,:root:not([data-theme=light]) .box{background:#151c2e;color:#eef1f8;border-color:#222a3d}:root:not([data-theme=light]) .btn.g{background:#222a3d;color:#eef1f8}}
 .pub .top,.pub .tabs,.pub .bar{display:none!important}.pub .btn.g{display:none}
 </style></head><body>
 <div class="top"><button class="btn g" id="back" style="display:none" onclick="location.hash=''">→ الاستمارات</button><span style="font-size:30px">🟧</span><b id="ttl"><span id="tt"></span><small id="sv"></small></b><span style="font-size:22px;cursor:pointer" onclick="toggleTheme()">◐</span></div>
@@ -112,6 +153,8 @@ function save(){if(ADMIN&&FID){clearTimeout(st);st=setTimeout(doSave,500)}docume
 function doSave(){st=0;return fetch('/api/forms/'+FID,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},S,{subs:[]}))}).catch(()=>{})}
 async function leave(){if(st){clearTimeout(st);await doSave()}}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function dlg(o){return new Promise(res=>{const d=document.createElement('div');d.id='mdl';d.innerHTML=`<div class="mdl ${o.danger?'dng':''}" role=dialog aria-modal=true><div class=ic>${o.icon||(o.danger?'🗑':'📝')}</div><h3>${esc(o.title)}</h3>${o.text?`<p>${esc(o.text)}</p>`:''}${o.input?`<input type=text id=mdi value="${esc(o.value||'')}" maxlength=120>`:''}<div class=acts><button class="btn g" id=mdc>إلغاء</button><button class="btn ${o.danger?'r':''}" id=mdo>${esc(o.ok||'حسناً')}</button></div></div>`;document.body.appendChild(d);const i=d.querySelector('#mdi'),end=v=>{d.remove();res(v)};if(i){i.focus();i.select()}d.querySelector('#mdc').onclick=()=>end(null);d.querySelector('#mdo').onclick=()=>end(i?i.value:true);d.onclick=e=>{if(e.target===d)end(null)};d.onkeydown=e=>{if(e.key=='Escape')end(null);if(e.key=='Enter'&&i)end(i.value)}})}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2000)}
 function toggleTheme(){const d=document.documentElement;d.dataset.theme=d.dataset.theme=='light'?'dark':'light'}
 function tab(n){cur=n;sub=null;pv=false;render()}
@@ -220,10 +263,10 @@ const j=await r.json();if(FL.p>j.pages){FL.p=j.pages;return loadForms()}
 document.getElementById('fs').innerHTML=`<p style="margin:0 0 12px;color:#556">${NF(j.total)} استمارة${FL.q?' مطابقة':''} · ${NF(j.subsTotal)} رد إجمالاً</p>`;
 el.innerHTML=j.items.length?`<div class=fgrid>${j.items.map(f=>`<div class="fc ${f.on===false?'off':''}" onclick="location.hash='#/form/${f.id}'"><div style="display:flex;gap:8px;justify-content:space-between;align-items:flex-start"><h3>${esc(f.title||'بدون عنوان')}</h3><span class="chip ${f.on===false?'off':''}">${f.on===false?'معطّلة':'نشطة'}</span></div><div class=meta><span>📋 ${NF(f.subs)} رد</span><span>${DT(f.created,{dateStyle:'medium'})}</span></div><div class=acts onclick="event.stopPropagation()"><button class=btn onclick="copyLink('${f.slug}')">🔗 الرابط</button><button class="btn g" onclick="dupForm(${f.id})">نسخ</button><button class="btn r" onclick="delForm(${f.id},${f.subs})">حذف</button></div></div>`).join('')}</div>`:`<div class=box style="text-align:center;padding:40px;color:#556">${FL.q?'لا توجد استمارات مطابقة':'لا توجد استمارات بعد. أنشئ أول استمارة من الزر أعلاه.'}</div>`;
 document.getElementById('fpg').innerHTML=pager(FL.p,j.pages,'goF')}
-async function newForm(){const t=prompt('اسم الاستمارة:','استمارة جديدة');if(t===null)return;const r=await J('/api/forms','POST',NEWF(t.trim()||'استمارة جديدة'));if(!r.ok)return toast('❌ تعذّر الإنشاء');location.hash='#/form/'+(await r.json()).id}
+async function newForm(){const t=await dlg({title:'استمارة جديدة',text:'اختر اسماً للاستمارة، ويمكنك تغييره لاحقاً.',input:1,value:'استمارة جديدة',ok:'إنشاء',icon:'📝'});if(t===null)return;const r=await J('/api/forms','POST',NEWF(t.trim()||'استمارة جديدة'));if(!r.ok)return toast('❌ تعذّر الإنشاء');location.hash='#/form/'+(await r.json()).id}
 async function dupForm(id){const r=await J('/api/forms/'+id);if(!r.ok)return;const c=(await r.json()).config;c.title=(c.title||'')+' (نسخة)';if((await J('/api/forms','POST',c)).ok){toast('✅ تم النسخ');FL.p=1;loadForms()}}
-async function delForm(id,n){if(!confirm('حذف هذه الاستمارة نهائياً'+(n?' مع '+n+' رد وملفاتها':'')+'؟ لا يمكن التراجع.'))return;if(id==FID){clearTimeout(st);st=0}const r=await J('/api/forms/'+id,'DELETE');if(!r.ok)return toast('❌ تعذّر الحذف');toast('تم الحذف');if(VIEW=='form')location.hash='';else loadForms()}
-async function saveSlug(){const v=document.getElementById('slg').value.trim().toLowerCase();if(!/^\d{2,10}$/.test(v))return toast('أرقام فقط، من رقمين إلى 10 أرقام');if(v==SLUG)return;if(!confirm('سيتوقف الرابط القديم عن العمل. متابعة؟'))return;const r=await J('/api/forms/'+FID+'/slug','PUT',{slug:v});if(r.status==409)return toast('هذا الرابط مستخدم، اختر غيره');if(!r.ok)return toast('❌ تعذّر الحفظ');SLUG=v;toast('✅ تم تغيير الرابط');render()}
+async function delForm(id,n){if(!await dlg({title:'حذف الاستمارة؟',text:'سيتم الحذف نهائياً'+(n?' مع '+n+' رد وملفاتها':'')+'، ولا يمكن التراجع.',ok:'حذف',danger:1}))return;if(id==FID){clearTimeout(st);st=0}const r=await J('/api/forms/'+id,'DELETE');if(!r.ok)return toast('❌ تعذّر الحذف');toast('تم الحذف');if(VIEW=='form')location.hash='';else loadForms()}
+async function saveSlug(){const v=document.getElementById('slg').value.trim().toLowerCase();if(!/^\d{2,10}$/.test(v))return toast('أرقام فقط، من رقمين إلى 10 أرقام');if(v==SLUG)return;if(!await dlg({title:'تغيير الرابط؟',text:'سيتوقف الرابط القديم عن العمل.',ok:'متابعة',icon:'🔗'}))return;const r=await J('/api/forms/'+FID+'/slug','PUT',{slug:v});if(r.status==409)return toast('هذا الرابط مستخدم، اختر غيره');if(!r.ok)return toast('❌ تعذّر الحفظ');SLUG=v;toast('✅ تم تغيير الرابط');render()}
 const LNK=s=>location.origin+(/^\d{2,10}$/.test(s)?'/':'/f/')+s;
 function copyLink(s){navigator.clipboard&&navigator.clipboard.writeText(LNK(s));toast('تم نسخ الرابط')}
 /* ===== الردود ===== */
