@@ -34,8 +34,8 @@
 .bar{position:fixed;bottom:0;left:0;right:0;background:#f1f2fb;border-radius:18px 18px 0 0;box-shadow:0 -2px 10px #0003;padding:10px 10px calc(8px + env(safe-area-inset-bottom,0px));z-index:9;color:#0a1551}
 .pill{border:2px solid #cfd2ee;border-radius:30px;padding:10px 16px;display:flex;justify-content:space-between;margin-bottom:8px;background:#fff;color:#556;font-size:15px}
 .nav{display:flex}.nav div{flex:1;text-align:center;font-size:14px;cursor:pointer}.nav i{display:block;font-style:normal;font-size:22px}
-.sheet{position:fixed;top:0;bottom:0;right:0;width:82%;max-width:380px;background:var(--nav);color:#fff;z-index:20;overflow:auto;transform:translateX(110%);transition:.25s}
-.sheet.open{transform:none}.sheet h3{margin:0;padding:18px;font-size:20px;display:flex;justify-content:space-between}
+.sheet{position:fixed;top:0;bottom:0;right:0;width:82%;max-width:380px;background:var(--nav);color:#fff;z-index:40;overflow:auto;transform:translateX(110%);transition:.25s}
+.sheet.open{transform:none;box-shadow:0 0 0 100vmax #0006}.sheet h3{margin:0;padding:18px;font-size:20px;display:flex;justify-content:space-between;position:sticky;top:0;background:var(--nav);z-index:1}.sheet h3 span[onclick]{font-size:24px;padding:0 10px}
 .sheet .sec{background:var(--navd);padding:12px;text-align:center;font-size:13px;color:#cfd}
 .sheet .it{background:#434a61;border-bottom:1px solid #343c4f;padding:18px;display:flex;gap:14px;align-items:center;cursor:pointer;font-size:17px}
 .sheet .it span{width:30px;text-align:center}
@@ -365,6 +365,8 @@ function cropSave(){const im=CR.im,k=im.naturalWidth/CR.dw,ow=Math.min(1280,Math
 c.getContext('2d').drawImage(im,CR.x*k,CR.y*k,CR.w*k,CR.w/CRA*k,0,0,ow,oh);const u=dataUrl(c,.72);cropClose();sd('cover',u,1)}
 function cropClose(){const e=document.getElementById('cr');if(e)e.remove();if(CR){URL.revokeObjectURL(CR.u);CR=null}}
 function closeSheet(){document.getElementById('sheet').className='sheet'}
+// الضغط خارج القائمة الجانبية يغلقها
+document.addEventListener('click',e=>{const o=document.querySelector('.sheet.open');if(!o||!e.isTrusted||e.target.closest('.sheet,#dm,#mdl,#cr,#lb,.toast'))return;e.preventDefault();e.stopPropagation();if(o.id=='fp'){closeFP();render()}else closeSheet()},true);
 function preview(){FUP={};UPN=0;pv=true;sel=null;document.getElementById('ed').className='ed';document.getElementById('bar').style.display='none';render();scrollTo(0,0)}
 function N(k,v){S.notify=S.notify||{};S.notify[k]=String(v).trim();save()}
 function notHTML(){const n=S.notify||{},f=(k,l,p,x)=>`<label style="display:block;margin:12px 0 4px">${l}</label><input type=text dir=ltr ${x||''} placeholder="${esc(p||'')}" value="${esc(n[k])}" oninput="N('${k}',this.value)">`;
