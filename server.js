@@ -212,7 +212,7 @@ app.post('/api/f/:slug/submit', limit, h(async (q, r) => {
     let arr = []; try { arr = JSON.parse(String(b['f' + x.id] || '[]').slice(0, 6000)); } catch (e) {}
     const ids = (Array.isArray(arr) ? arr : []).map(y => parseInt(y && y.id, 10)).filter(Number.isInteger).slice(0, 8);
     const metas = ids.length ? await D.filesMeta(f.id, ids) : [];
-    if (x.r && !metas.length) return r.status(400).json({ error: 'required', label: x.l });
+    if (x.r && !metas.length && !(form.rules || []).some(r => (r.t || []).includes(x.id))) return r.status(400).json({ error: 'required', label: x.l });
     clean['f' + x.id] = metas.length ? JSON.stringify(metas.map(m => ({ id: m.id, n: String(m.name).slice(0, 60), t: m.mime }))) : '';
   }
   for (const x of (form.fields || []).filter(x => x.uniq)) { const v = clean['f' + x.id]; if (v && await D.has(f.id, 'f' + x.id, v)) return r.status(409).json({ error: 'dup', label: x.l }); }
