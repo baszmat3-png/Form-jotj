@@ -289,10 +289,24 @@ app.post('/api/forms/:id/excel', auth, fid, h(async (q, r) => {
   f.config.xl = { on: b.on !== false, k: b.renew || !old.k ? crypto.randomBytes(16).toString('hex') : old.k };
   await D.saveForm(q.fid, cleanCfg(f.config)); r.json(f.config.xl);
 }));
-app.get('/api/x/:id/:key/responses.xlsx', limit, h(async (q, r) => {
+const liveForm = async q => {
   const id = parseInt(q.params.id, 10), f = Number.isInteger(id) ? await D.getForm(id) : null, xl = (f && f.config.xl) || {}, k = String(q.params.key);
-  if (!xl.on || !xl.k || k.length !== xl.k.length || !crypto.timingSafeEqual(Buffer.from(k), Buffer.from(xl.k))) return r.sendStatus(404);
-  q.fid = id; await exportXlsx(q, r, f);
+  if (!xl.on || !xl.k || k.length !== xl.k.length || !crypto.timingSafeEqual(Buffer.from(k), Buffer.from(xl.k))) return null;
+  q.fid = id; return f;
+};
+app.get('/api/x/:id/:key/responses.xlsx', limit, h(async (q, r) => { const f = await liveForm(q); f ? await exportXlsx(q, r, f) : r.sendStatus(404); }));
+// نفس الرابط بصيغة CSV لـ Google Sheets (IMPORTDATA)
+app.get('/api/x/:id/:key/responses.csv', limit, h(async (q, r) => {
+  const f = await liveForm(q);
+  if (!f) return r.sendStatus(404);
+  const keys = (f.config.fields || []).filter(x => !['head', 'para', 'divider'].includes(x.t)), base = `${q.protocol}://${q.get('host')}`;
+  const cv = (x, v) => { if (x.t !== 'file') return v || ''; try { return JSON.parse(v || '[]').map(y => `${base}/api/file/${y.id}`).join(' '); } catch (e) { return v || ''; } };
+  const esc = v => { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  r.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  r.write('\uFEFF' + ['#', 'الوقت', ...keys.map(x => x.l)].map(esc).join(',') + '\n');
+  let n = 0;
+  await D.each(q.fid, async d => { r.write([++n, d._t, ...keys.map(x => cv(x, d['f' + x.id]))].map(esc).join(',') + '\n'); });
+  r.end();
 }));
 
 // ---------- الصفحات ----------
