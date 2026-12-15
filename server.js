@@ -147,7 +147,7 @@ const cookie = req => Object.fromEntries((req.headers.cookie || '').split(';').m
 const isAdmin = req => { const t = cookie(req).adm || ''; return t.length === TOKEN.length && crypto.timingSafeEqual(Buffer.from(t), Buffer.from(TOKEN)); };
 const auth = (req, res, next) => isAdmin(req) ? next() : res.status(401).json({ error: 'unauthorized' });
 const fid = (q, r, next) => { q.fid = parseInt(q.params.id, 10); Number.isInteger(q.fid) ? next() : r.sendStatus(404); };
-const cleanCfg = b => { const c = b && typeof b === 'object' && !Array.isArray(b) ? b : {}; delete c.subs; c.title = String(c.title || '').slice(0, 200); if (c.notify) c.notify = notify.clean(c.notify); return c; };
+const cleanCfg = b => { const c = b && typeof b === 'object' && !Array.isArray(b) ? b : {}; delete c.subs; c.title = String(c.title || '').slice(0, 200); if (c.notify) c.notify = notify.clean(c.notify); if (c.xl) c.xl = /^[a-f0-9]{32}$/.test(String(c.xl.k)) ? { on: !!c.xl.on, k: c.xl.k } : undefined; return c; };
 const paging = q => { const lim = Math.min(100, Math.max(1, parseInt(q.query.limit, 10) || 25)), page = Math.max(1, parseInt(q.query.page, 10) || 1); return { lim, page, off: (page - 1) * lim, s: String(q.query.q || '').trim().slice(0, 100) }; };
 
 const hits = new Map();
@@ -183,7 +183,7 @@ app.post('/api/login', limit, (q, r) => {
 app.get('/api/f/:slug', h(async (q, r) => {
   const f = await D.formBySlug(q.params.slug);
   if (!f) return r.status(404).json({ error: 'not found' });
-  const c = { ...f.config }; delete c.mail; delete c.notify; r.setHeader('Cache-Control', 'public, max-age=30'); r.json(c);
+  const c = { ...f.config }; delete c.mail; delete c.notify; delete c.xl; r.setHeader('Cache-Control', 'public, max-age=30'); r.json(c);
 }));
 app.post('/api/f/:slug/upload', ulimit, h(async (q, r) => {
   const f = await D.formBySlug(q.params.slug);
@@ -265,9 +265,7 @@ app.get('/api/file/:id', auth, h(async (q, r) => {
   r.send(th ? f.thumb : f.gz ? zlib.gunzipSync(f.data) : f.data);
 }));
 // تصدير بالدفعات (streaming) ليتحمل آلاف الردود دون استهلاك ذاكرة كبير
-app.get('/api/forms/:id/export.xlsx', auth, fid, h(async (q, r) => {
-  const f = await D.getForm(q.fid);
-  if (!f) return r.sendStatus(404);
+const exportXlsx = async (q, r, f) => {
   const keys = (f.config.fields || []).filter(x => !['head', 'para', 'divider'].includes(x.t));
   const base = `${q.protocol}://${q.get('host')}`;
   const cellv = (x, v) => { if (x.t !== 'file') return v || ''; try { return JSON.parse(v || '[]').map(y => `${y.n}\n${base}/api/file/${y.id}`).join('\n'); } catch (e) { return v || ''; } };
@@ -281,6 +279,20 @@ app.get('/api/forms/:id/export.xlsx', auth, fid, h(async (q, r) => {
   let n = 0;
   await D.each(q.fid, async d => { ws.addRow([++n, d._t, ...keys.map(x => cellv(x, d['f' + x.id]))]).commit(); });
   ws.commit(); await wb.commit();
+};
+app.get('/api/forms/:id/export.xlsx', auth, fid, h(async (q, r) => { const f = await D.getForm(q.fid); f ? await exportXlsx(q, r, f) : r.sendStatus(404); }));
+// ربط Excel الحي: رابط سري يستعمله Excel (بيانات ← من الويب) ويُحدَّث بزر Refresh
+app.post('/api/forms/:id/excel', auth, fid, h(async (q, r) => {
+  const f = await D.getForm(q.fid);
+  if (!f) return r.sendStatus(404);
+  const b = q.body || {}, old = f.config.xl || {};
+  f.config.xl = { on: b.on !== false, k: b.renew || !old.k ? crypto.randomBytes(16).toString('hex') : old.k };
+  await D.saveForm(q.fid, cleanCfg(f.config)); r.json(f.config.xl);
+}));
+app.get('/api/x/:id/:key/responses.xlsx', limit, h(async (q, r) => {
+  const id = parseInt(q.params.id, 10), f = Number.isInteger(id) ? await D.getForm(id) : null, xl = (f && f.config.xl) || {}, k = String(q.params.key);
+  if (!xl.on || !xl.k || k.length !== xl.k.length || !crypto.timingSafeEqual(Buffer.from(k), Buffer.from(xl.k))) return r.sendStatus(404);
+  q.fid = id; await exportXlsx(q, r, f);
 }));
 
 // ---------- الصفحات ----------
